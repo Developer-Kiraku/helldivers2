@@ -32,6 +32,12 @@
     }
   }
 }
+.home-ranking-panel:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  .home-ranking-empty {
+    min-height: 180px;
+  }
+}
 .home-ranking-list {
   padding: 0;
   margin: 0;

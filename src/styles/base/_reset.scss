@@ -295,6 +295,7 @@ hr {
 }
 .form-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--hd-space-10);
   margin-top: var(--hd-space-13);

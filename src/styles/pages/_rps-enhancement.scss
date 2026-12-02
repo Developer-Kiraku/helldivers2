@@ -213,11 +213,16 @@
     font-size: var(--hd-font-size-10);
     letter-spacing: 0.07em;
   }
-  > button {
+  > button,
+  > .rps-hand-page-link {
     grid-column: 1 / -1;
     width: 100%;
     min-height: 42px;
     gap: 8px;
+    white-space: nowrap;
+    svg {
+      flex-shrink: 0;
+    }
     > svg:last-child {
       margin-left: auto;
     }

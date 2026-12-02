@@ -6,7 +6,7 @@ import { puzzleMonth } from '../sliding-puzzle.mjs';
 import { transferGamePoints } from './points.mjs';
 import { isRankingExcluded } from './ranking-policy.mjs';
 
-const compare = (a, b) =>
+export const compareTrainingRecords = (a, b) =>
   b.points - a.points ||
   b.stage - a.stage ||
   b.accuracy - a.accuracy ||
@@ -16,8 +16,13 @@ const compare = (a, b) =>
 export function trainingRanking(db, month) {
   const seen = new Set();
   return (db.trainingRecords || [])
-    .filter((row) => row.month === month && !isRankingExcluded(db, row.userId))
-    .sort(compare)
+    .filter(
+      (row) =>
+        row.month === month &&
+        !isRankingExcluded(db, row.userId) &&
+        db.users.some((user) => user.id === row.userId && user.status === 'active'),
+    )
+    .sort(compareTrainingRecords)
     .filter((row) => {
       if (seen.has(row.userId)) return false;
       seen.add(row.userId);

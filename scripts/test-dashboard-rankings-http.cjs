@@ -6,6 +6,7 @@ module.exports = async function ({ guest, member, file }) {
   await guest.call('/api/rankings/puzzle', 'GET', undefined, 401);
   await guest.call('/api/rankings/hand', 'GET', undefined, 401);
   await guest.call('/api/rankings/stratagem', 'GET', undefined, 401);
+  await guest.call('/api/rankings/extermination', 'GET', undefined, 401);
   for (const page of ['0', '-1', '1.5', 'no', 'Infinity'])
     await member.call('/api/rankings/points?page=' + page, 'GET', undefined, 400);
   await member.call('/api/rankings/unknown', 'GET', undefined, 404);
@@ -54,6 +55,23 @@ module.exports = async function ({ guest, member, file }) {
     month: '2020-01',
     elapsedMs: 1,
   });
+  db.trainingRecords = users.map((user, i) => ({
+    id: `training-rank-${i}`,
+    userId: user.id,
+    month,
+    points: 10000 - i * 100,
+    stage: 20 - i,
+    accuracy: 90,
+    elapsedMs: 100000 + i,
+    finishedAt: new Date().toISOString(),
+  }));
+  db.trainingRecords.push({ ...db.trainingRecords[0], id: 'training-duplicate', points: 1 });
+  db.trainingRecords.push({
+    ...db.trainingRecords[0],
+    id: 'training-old-month',
+    month: '2020-01',
+    points: 999999,
+  });
   db.stratagemRecords = [
     ...users,
     ...db.users.filter((u) => ['ranking-withdrawn', 'ranking-test'].includes(u.id)),
@@ -67,6 +85,24 @@ module.exports = async function ({ guest, member, file }) {
   const owner = db.users.find((u) => u.id === (db.ownerSetup?.ownerId || 'u-admin'));
   db.ownerSetup = { ...db.ownerSetup, ownerId: owner.id };
   owner.rpsHand = { level: 20, version: 10 };
+  db.trainingRecords.push({
+    ...db.trainingRecords[0],
+    id: 'training-owner',
+    userId: owner.id,
+    points: 999999,
+  });
+  db.trainingRecords.push({
+    ...db.trainingRecords[0],
+    id: 'training-withdrawn',
+    userId: 'ranking-withdrawn',
+    points: 999999,
+  });
+  db.trainingRecords.push({
+    ...db.trainingRecords[0],
+    id: 'training-test',
+    userId: 'ranking-test',
+    points: 999999,
+  });
   db.stratagemRecords.push({
     id: owner.id,
     userId: owner.id,
@@ -77,6 +113,24 @@ module.exports = async function ({ guest, member, file }) {
   try {
     await fs.writeFile(file, JSON.stringify(db));
     const points = (await member.call('/api/rankings/points')).data;
+    const training = (await member.call('/api/rankings/extermination')).data;
+    assert.equal(training.total, 12);
+    assert.equal(training.month, month);
+    assert.equal(training.rankings.length, 5);
+    assert.equal(training.rankings[0].points, 10000);
+    assert.equal(training.unranked[0].nickname, owner.nickname);
+    assert.equal(training.unranked[0].rank, null);
+    assert.equal(
+      (await member.call('/api/rankings/extermination?page=2')).data.rankings.length,
+      10,
+    );
+    assert.equal((await member.call('/api/rankings/extermination?page=3')).data.hasMore, false);
+    const trainingGame = (await member.call('/api/games/extermination')).data;
+    assert.deepEqual(
+      training.rankings.map((row) => row.id),
+      trainingGame.rankings.slice(0, 5).map((row) => row.id),
+    );
+    assert.ok(!/passwordHash|kakao|version|must-not-leak/.test(JSON.stringify(training)));
     assert.equal(points.rankings.length, 5);
     assert.equal(
       points.rankings[0].id,

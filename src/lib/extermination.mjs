@@ -30,10 +30,10 @@ export function trainingStage(stage) {
   };
 }
 export function trainingSpread(level, heat = 0) {
-  const values = [40, 30, 21.667, 15, 10];
-  const limits = [66.667, 53.333, 40, 30, 20];
-  const clamped = Math.max(0, Math.min(20, level));
-  const tier = Math.min(3, Math.floor(clamped / 5));
+  const values = [40, 30, 21.667, 15, 10, 8, 6];
+  const limits = [66.667, 53.333, 40, 30, 20, 17, 14];
+  const clamped = Math.max(0, Math.min(30, level));
+  const tier = Math.min(5, Math.floor(clamped / 5));
   const fraction = (clamped - tier * 5) / 5;
   const base = values[tier] + (values[tier + 1] - values[tier]) * fraction;
   const maximum = limits[tier] + (limits[tier + 1] - limits[tier]) * fraction;

@@ -102,6 +102,8 @@
 .navigation-group-items > a > span {
   flex: 1;
   min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .navigation-item-arrow {
   flex-shrink: 0;

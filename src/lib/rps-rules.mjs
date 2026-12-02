@@ -12,6 +12,7 @@ export const rpsHandWinBonusTiers = [
   { from: 6, to: 10, percent: 1.5 },
   { from: 11, to: 15, percent: 2 },
   { from: 16, to: 20, percent: 3 },
+  { from: 21, to: 30, percent: 0.5 },
 ];
 // Integer tickets preserve exact thirds and split each win bonus between draw and loss.
 // At +20: 6,375 wins / 1,800 draws / 825 losses out of 9,000.

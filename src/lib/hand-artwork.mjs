@@ -4,16 +4,17 @@ import { rpsHandLevel } from './rps-enhancement.mjs';
 
 export function handAppearance(value) {
   const level = rpsHandLevel(value);
-  const hue = [165, 190, 255, 35, 48][Math.floor(level / 5)];
+  const hue = [165, 190, 255, 35, 48, 280, 195][Math.floor(level / 5)];
+  const power = level <= 20 ? level / 20 : 1 + (level - 20) / 40;
   return {
     level,
     hue,
-    power: level / 20,
+    power,
     light: `hsl(${hue},72%,72%)`,
     fill: `hsl(${hue},28%,20%)`,
     style: {
       '--hand-hue': hue,
-      '--hand-power': level / 20,
+      '--hand-power': power,
       '--forge-duration': `${1800 + level * 65}ms`,
     },
   };

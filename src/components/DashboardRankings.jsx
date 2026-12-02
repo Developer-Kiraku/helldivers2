@@ -37,6 +37,12 @@ const rankingPanels = {
     description: '클리어 단계순 · 같은 단계는 시간순',
     empty: '첫 클리어 기록을 남겨보세요.',
   },
+  extermination: {
+    title: '슈퍼 지구 소탕 훈련 랭킹',
+    icon: Crosshair,
+    href: '/games/extermination',
+    empty: '이번 달 첫 소탕 기록을 남겨보세요.',
+  },
 };
 
 function RankingValue({ kind, row }) {
@@ -45,6 +51,11 @@ function RankingValue({ kind, row }) {
     puzzle: () => [puzzleTime(row.elapsedMs), '', `${row.moves.toLocaleString('ko-KR')}회 이동`],
     hand: () => [`+${row.level}강`, '', rpsHandStages[row.level]?.name],
     stratagem: () => [`${row.stage}단계`, '', puzzleTime(row.elapsedMs)],
+    extermination: () => [
+      row.points.toLocaleString('ko-KR'),
+      ' P',
+      `${row.stage}단계 · 명중 ${row.accuracy}%`,
+    ],
   };
   const [value, unit, detail] = values[kind]();
   return (
@@ -106,7 +117,13 @@ function RankingPanel({ kind }) {
             <Icon size={20} />
             {title}
           </h2>
-          <p>{puzzle ? `${monthLabel} · 클리어 시간순` : description}</p>
+          <p>
+            {puzzle
+              ? `${monthLabel} · 클리어 시간순`
+              : kind === 'extermination'
+                ? `${monthLabel} · 획득 포인트순`
+                : description}
+          </p>
         </div>
         {href && <Link href={href}>게임하기 ↗</Link>}
       </header>

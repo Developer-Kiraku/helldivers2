@@ -292,6 +292,12 @@ try {
     /승리 약 70\.83%.*무승부 20%.*패배 약 9\.17%/,
   );
   await renderHand();
+  assert.match(document.querySelector('.hand-forge-next').textContent, /\+20 → \+21/);
+  state = { ...initial(), hand: { level: 30, version: 30 } };
+  window.rpsContext.user = { id: 'max-30-hand', points: state.points };
+  await render();
+  assert.match(visibleWinChance(), /손 강화 \+30 적용.*75\.83%/);
+  await renderHand();
   assert.ok(document.querySelector('.hand-forge-max'));
   assert.equal(document.querySelector('.hand-forge-button'), null);
   await render();

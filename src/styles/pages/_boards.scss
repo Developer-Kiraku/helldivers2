@@ -33,10 +33,17 @@
 }
 .page-heading {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: var(--hd-space-15);
   margin-bottom: var(--hd-space-27);
+}
+.page-heading > div {
+  min-width: 0;
+}
+.page-heading h1 {
+  overflow-wrap: anywhere;
 }
 .page-heading h1 {
   font-size: var(--hd-font-size-30);

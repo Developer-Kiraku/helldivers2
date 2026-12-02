@@ -76,6 +76,7 @@ try {
       moves: 50 + i,
       level: 20 - i,
       stage: 15 - i,
+      accuracy: 90 - i,
     })),
   });
   const panel = (name) => document.querySelector(`section[aria-label="${name} 랭킹"]`);
@@ -90,12 +91,16 @@ try {
       'rankings/puzzle?page=1',
       'rankings/hand?page=1',
       'rankings/stratagem?page=1',
+      'rankings/extermination?page=1',
     ],
   );
   await reply(calls[0], data(5));
   await reply(calls[1], data(5, '2026-11'));
   await reply(calls[2], data(5));
   await reply(calls[3], data(5));
+  await reply(calls[4], data(5, '2026-11'));
+  assert.equal(rows('슈퍼 지구 소탕 훈련'), 5);
+  assert.match(panel('슈퍼 지구 소탕 훈련').textContent, /10,000.*15단계 · 명중 90%/);
   assert.equal(rows('포인트'), 5);
   assert.equal(rows('퍼즐'), 5);
   assert.equal(rows('손 강화'), 5);
@@ -110,10 +115,11 @@ try {
   for (const [name, kind] of [
     ['손 강화', 'hand'],
     ['스트라타젬 히어로', 'stratagem'],
+    ['슈퍼 지구 소탕 훈련', 'extermination'],
   ]) {
     await clickMore(name);
     assert.equal(calls.at(-1).url, `rankings/${kind}?page=2`);
-    await reply(calls.at(-1), data(10));
+    await reply(calls.at(-1), data(10, kind === 'extermination' ? '2026-11' : null));
     assert.equal(rows(name), 10);
   }
   assert.match(panel('포인트').textContent, /현재 보유 포인트 기준/);
@@ -140,7 +146,7 @@ try {
     window.dispatchEvent(new Event('focus'));
     await new Promise((resolve) => setTimeout(resolve, 150));
   });
-  assert.equal(calls.length, beforeRefresh + 4, 'Returning to the page refreshes all rankings');
+  assert.equal(calls.length, beforeRefresh + 5, 'Returning to the page refreshes all rankings');
   const refreshedPoints = data(12);
   refreshedPoints.rankings[0].nickname = '새로운 선두';
   refreshedPoints.rankings[0].own = false;
@@ -164,7 +170,7 @@ try {
     0,
     'An account change clears the prior member markers and expansion',
   );
-  assert.equal(calls.at(-1).url, 'rankings/stratagem?page=1');
+  assert.equal(calls.at(-1).url, 'rankings/extermination?page=1');
   console.log(
     'PASS: independent 5/10/all ranking expansion, pending/retry controls, focus refresh, month rollover, empty state and identity reset',
   );

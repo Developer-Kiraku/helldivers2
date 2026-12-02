@@ -1,4 +1,4 @@
-export const rpsMaxHandLevel = 20;
+export const rpsMaxHandLevel = 30;
 const names = [
   '여행자의 손',
   '불씨의 손',
@@ -21,8 +21,21 @@ const names = [
   '영원의 군주의 손',
   '신성의 창조자의 손',
   '창세신의 손',
+  '성운 개척자의 손',
+  '별무리 수호자의 손',
+  '초신성 군주의 손',
+  '은하 지배자의 손',
+  '우주 조율자의 손',
+  '시공 초월자의 손',
+  '무한 관측자의 손',
+  '영겁의 설계자의 손',
+  '만상의 창조자의 손',
+  '절대자의 손',
 ];
-const chances = [100, 95, 90, 85, 80, 76, 72, 69, 66, 63, 60, 56, 52, 48, 44, 40, 36, 32, 28, 24];
+const chances = [
+  100, 95, 90, 85, 80, 76, 72, 69, 66, 63, 60, 56, 52, 48, 44, 40, 36, 32, 28, 24, 22, 20, 18, 16,
+  15, 14, 13, 12, 11, 10,
+];
 const costs = Array.from({ length: rpsMaxHandLevel }, (_, index) => 50 + index * 25);
 export const rpsHandStages = names.map((name, level) => ({
   level,

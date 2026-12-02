@@ -43,6 +43,9 @@
   outline: var(--hd-size-2) solid var(--hd-color-palette-b6ccb3);
   outline-offset: var(--hd-size-3);
 }
+.ui-button.rt-Button > svg {
+  flex-shrink: 0;
+}
 .ui-button.rt-Button.button {
   min-height: var(--hd-size-44);
   padding: var(--hd-space-11) var(--hd-space-17);
