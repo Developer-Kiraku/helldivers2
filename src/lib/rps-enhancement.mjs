@@ -38,8 +38,8 @@ const names = [
   '절대자의 손',
 ];
 const chances = [
-  100, 99, 98, 97, 96, 94, 92, 90, 88, 86, 83, 80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 36, 32,
-  28, 24, 20, 16, 13, 10,
+  100, 98, 96, 94, 92, 90, 88, 86, 84, 81, 78, 75, 71, 67, 63, 59, 55, 51, 46, 42, 38, 34, 31, 28,
+  25, 22, 19, 16, 13, 10,
 ];
 const costs = Array.from({ length: rpsMaxHandLevel }, (_, index) => 50 + index * 25);
 export const rpsHandStages = names.map((name, level) => ({

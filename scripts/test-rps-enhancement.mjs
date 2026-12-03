@@ -57,19 +57,19 @@ try {
   assert.equal(new Set(rpsHandStages.map((row) => row.name)).size, 31);
   for (const [target, chance] of [
     [1, 100],
-    [5, 96],
-    [10, 86],
-    [12, 80],
-    [13, 76],
-    [15, 68],
-    [20, 48],
-    [25, 28],
+    [5, 92],
+    [10, 81],
+    [12, 75],
+    [13, 71],
+    [15, 63],
+    [20, 42],
+    [25, 25],
     [30, 10],
   ])
     assert.equal(rpsHandStages[target].successPercent, chance);
   for (let target = 2; target <= 30; target++) {
     const drop = rpsHandStages[target - 1].successPercent - rpsHandStages[target].successPercent;
-    assert.ok(drop > 0 && drop <= 4, 'Success rates decrease smoothly without a tier cliff');
+    assert.ok(drop > 0 && drop <= 5, 'Success rates decrease smoothly without a tier cliff');
   }
   for (let level = 0; level <= rpsMaxHandLevel; level++)
     assert.ok(!/undefined|NaN/.test(handArtworkSvg(level)));
