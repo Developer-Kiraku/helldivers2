@@ -19,6 +19,7 @@ import DiceSkinPicker from './DiceSkinPicker';
 import Avatar from './Avatar';
 import { Button } from './ui';
 import GameResultShare from './GameResultShare';
+import GameLoading from './GameLoading';
 import { diceMaxMultiplier, diceConsolation } from '@/lib/dice-rules.mjs';
 
 const number = (value) => (value || 0).toLocaleString('ko-KR');
@@ -92,6 +93,7 @@ export default function DiceGame() {
         ? '승리! 배팅액을 획득했습니다.'
         : '이번 승부는 아쉽게 패배했어요.'
     : '';
+  if (!data && !preview && !error) return <GameLoading />;
   return (
     <section className="dice-page">
       <header className="dice-heading">

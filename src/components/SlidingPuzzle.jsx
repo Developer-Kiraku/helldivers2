@@ -1,4 +1,5 @@
 'use client';
+import GameLoading from './GameLoading';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Grid3X3, Trophy, Timer, Move, Play, Square, Check, Medal } from 'lucide-react';
@@ -368,6 +369,7 @@ export default function SlidingPuzzle() {
   const playing = phase === 'playing',
     canStop = ['playing', 'checking', 'saving', 'sync-error'].includes(phase),
     locked = actualRole !== role || ['starting', 'stopping'].includes(phase);
+  if (!ranks && !rankError) return <GameLoading />;
   return (
     <section className="puzzle-page">
       <header className="puzzle-heading">

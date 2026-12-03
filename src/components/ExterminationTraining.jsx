@@ -16,6 +16,7 @@ import { useCommunity } from './CommunityProvider';
 import { Button } from './ui';
 import GameResultShare from './GameResultShare';
 import TrainingItemToast from './TrainingItemToast';
+import GameLoading from './GameLoading';
 import useRefreshOnReturn from '@/hooks/useRefreshOnReturn';
 import { puzzleRequest } from '@/lib/puzzle-request.mjs';
 import { puzzleTime } from '@/lib/sliding-puzzle.mjs';
@@ -304,6 +305,7 @@ function Training() {
     view?.lastImpact && view.lastTime - view.lastImpact.wallTime < 450 ? view.lastImpact : null;
   const attack =
     view?.lastAttack && view.lastTime - view.lastAttack.wallTime < 450 ? view.lastAttack : null;
+  if (!data && !error) return <GameLoading />;
   return (
     <section className="training-page">
       <header className="training-heading">

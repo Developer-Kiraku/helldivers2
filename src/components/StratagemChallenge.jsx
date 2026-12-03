@@ -16,6 +16,7 @@ import { useCommunity } from './CommunityProvider';
 import { Button } from './ui';
 import StratagemRanking from './StratagemRanking';
 import GameResultShare from './GameResultShare';
+import GameLoading from './GameLoading';
 import useRefreshOnReturn from '@/hooks/useRefreshOnReturn';
 import {
   challengeEntry,
@@ -311,6 +312,7 @@ function Game() {
   }, [playing]);
   const start = () =>
     act({ action: 'start', body: { requestId: crypto.randomUUID(), replacePrevious: true } });
+  if (!data && !error) return <GameLoading />;
   return (
     <section className="stratagem-page">
       <header className="stratagem-heading">

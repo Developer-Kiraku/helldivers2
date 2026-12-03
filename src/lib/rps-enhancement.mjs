@@ -1,4 +1,5 @@
 export const rpsMaxHandLevel = 30;
+export const rpsEnhancementCooldown = 600;
 const names = [
   '여행자의 손',
   '불씨의 손',

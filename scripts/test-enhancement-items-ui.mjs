@@ -82,7 +82,7 @@ try {
         );
         requests.push(options.body);
         await new Promise((resolve) => setTimeout(resolve, 400));
-        nextAt = Date.now() + 1200;
+        nextAt = Date.now() + 600;
         state = {
           ...state,
           hand: { level: state.hand.level + 1, version: state.hand.version + 1 },
@@ -143,6 +143,7 @@ try {
       document.querySelector('.hand-forge-button').click();
       document.querySelector('.hand-forge-button').click();
     });
+  const startedAt = Date.now();
   await click();
   for (let i = 0; i < 45 && document.querySelector('.hand-forge-button').disabled; i++)
     await React.act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
@@ -150,6 +151,10 @@ try {
   assert.equal(state.inventory.boost5, 2);
   assert.match(document.querySelector('.hand-item-trigger').textContent, /총 8개/);
   assert.equal(document.querySelector('.hand-forge-button').disabled, false);
+  assert.ok(
+    Date.now() - startedAt < 1450,
+    'Halved enhancement delay also applies with a slow response',
+  );
   await click();
   for (let i = 0; i < 45 && document.querySelector('.hand-forge-button').disabled; i++)
     await React.act(async () => new Promise((resolve) => setTimeout(resolve, 50)));

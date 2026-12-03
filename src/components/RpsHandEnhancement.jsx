@@ -4,9 +4,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Sparkles, ArrowRight, Shield, Flame, RotateCcw } from 'lucide-react';
 import { Button } from './ui';
 import GameResultShare from './GameResultShare';
+import GameLoading from './GameLoading';
 import Modal from './Modal';
 import { useCommunity } from './CommunityProvider';
-import { rpsHandStages, rpsMaxHandLevel } from '@/lib/rps-enhancement.mjs';
+import { rpsHandStages, rpsMaxHandLevel, rpsEnhancementCooldown } from '@/lib/rps-enhancement.mjs';
 import { rpsHandWinBonusTiers } from '@/lib/rps-rules.mjs';
 import { handAppearance, handArtworkUrl } from '@/lib/hand-artwork.mjs';
 import { enhancementItems } from '@/lib/enhancement-items.mjs';
@@ -157,7 +158,10 @@ export default function RpsHandEnhancement() {
         signal: controller.signal,
       });
       await new Promise((resolve) =>
-        setTimeout(resolve, Math.max(1200, 1300 - (Date.now() - started))),
+        setTimeout(
+          resolve,
+          Math.max(rpsEnhancementCooldown, rpsEnhancementCooldown + 50 - (Date.now() - started)),
+        ),
       );
       if (!alive.current) return;
       apply(result);
@@ -197,6 +201,7 @@ export default function RpsHandEnhancement() {
     draft && (!data?.inventory?.[draft.id] || (draft.id === 'protect' && !next?.failureDrop));
   const shownChance = next ? Math.min(100, next.successPercent + (selected?.bonus || 0)) : 100;
   const effect = busy ? 'is-forging' : result ? (result.success ? 'is-success' : 'is-failure') : '';
+  if (!data && !error) return <GameLoading />;
   return (
     <section className="hand-enhancement-page rps-enhancement-modal">
       <header className="hand-page-heading">

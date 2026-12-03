@@ -1,5 +1,6 @@
 'use client';
 import { usePathname } from 'next/navigation';
+import GameLoading from './GameLoading';
 
 function Block({ className = '' }) {
   return <div className={`skeleton-block ${className}`} />;
@@ -66,6 +67,7 @@ export function CommentsSkeleton() {
 export default function PageSkeleton({ path }) {
   const pathname = usePathname();
   const route = path || pathname;
+  if (route === '/games' || route.startsWith('/games/')) return <GameLoading />;
   const auth = route === '/login' || route === '/signup';
   const editor = /\/(write|edit)$/.test(route);
   const board = route.startsWith('/boards/');

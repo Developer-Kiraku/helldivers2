@@ -1,7 +1,12 @@
 import { randomInt } from 'node:crypto';
 import { fail } from './auth';
 import { transferGamePoints } from './points.mjs';
-import { rpsHandState, rpsHandStages, rpsMaxHandLevel } from '../rps-enhancement.mjs';
+import {
+  rpsHandState,
+  rpsHandStages,
+  rpsMaxHandLevel,
+  rpsEnhancementCooldown,
+} from '../rps-enhancement.mjs';
 import { enhancementInventory, enhancementItems } from '../enhancement-items.mjs';
 import { changeEnhancementItem } from './enhancement-items.mjs';
 
@@ -62,7 +67,7 @@ export function handleRpsEnhancement(
   if (hand.version !== input.expectedVersion)
     fail(409, '손 강화 상태가 변경되었습니다. 확인 후 다시 강화해주세요.');
   if (hand.level >= rpsMaxHandLevel) fail(409, '이미 최고 강화 단계입니다.');
-  if (receipts.length && now < receipts.at(-1).createdAt + 1200)
+  if (receipts.length && now < receipts.at(-1).createdAt + rpsEnhancementCooldown)
     fail(429, '강화 결과를 확인한 뒤 다시 시도해주세요.');
   const target = rpsHandStages[hand.level + 1];
   const item =

@@ -17,6 +17,7 @@ import { useCommunity } from './CommunityProvider';
 import { Button } from './ui';
 import Modal from './Modal';
 import GameResultShare from './GameResultShare';
+import GameLoading from './GameLoading';
 import { EnchantedHand } from './RpsHandEnhancement';
 import { rpsHandStages } from '@/lib/rps-enhancement.mjs';
 import useRefreshOnReturn from '@/hooks/useRefreshOnReturn';
@@ -321,6 +322,7 @@ function Game() {
   const handLevel = data?.hand?.level || 0;
   const hand = rpsHandStages[handLevel];
   const outcomeWeights = rpsOutcomeWeights(handLevel);
+  if (!data && !error) return <GameLoading />;
   return (
     <section className="rps-page">
       <header className="rps-heading">
