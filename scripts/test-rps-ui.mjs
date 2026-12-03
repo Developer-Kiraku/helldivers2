@@ -279,7 +279,7 @@ try {
     /승리 약 45\.83%.*무승부 약 28\.89%.*패배 약 25\.28%/,
   );
   await renderHand();
-  assert.match(document.querySelector('.hand-forge-success').textContent, /강화 성공 확률 60%/);
+  assert.match(document.querySelector('.hand-forge-success').textContent, /강화 성공 확률 83%/);
   assert.match(document.querySelector('.hand-forge-next').textContent, /\+10 → \+11/);
   assert.ok(!document.querySelector('.hand-forge-visual').textContent.includes('패배 확률'));
   await render();

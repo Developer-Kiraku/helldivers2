@@ -49,7 +49,7 @@ module.exports = async ({ guest, admin, member, file }) => {
       Array.from({ length: 5 }, () => member.call(base, 'POST', packet)),
     );
     for (const reply of results) assert.deepEqual(reply.data, results[0].data);
-    assert.equal(results[0].data.result.successPercent, 70);
+    assert.equal(results[0].data.result.successPercent, 93);
     assert.equal(results[0].data.inventory.boost10, 2);
     assert.equal(results[0].data.hand.version, 101);
     assert.equal(

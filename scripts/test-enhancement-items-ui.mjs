@@ -124,7 +124,7 @@ try {
   await React.act(async () => option.click());
   assert.match(
     document.querySelector('.hand-forge-success').textContent,
-    /60%/,
+    /83%/,
     'Draft selection waits for Apply',
   );
   await React.act(async () =>
@@ -146,7 +146,7 @@ try {
       .click(),
   );
   assert.equal(document.querySelector('[role=dialog]'), null);
-  assert.match(document.querySelector('.hand-forge-success').textContent, /65%/);
+  assert.match(document.querySelector('.hand-forge-success').textContent, /88%/);
   const click = () =>
     React.act(async () => {
       document.querySelector('.hand-forge-button').click();
