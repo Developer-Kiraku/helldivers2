@@ -15,6 +15,7 @@ import {
 import { useCommunity } from './CommunityProvider';
 import { Button } from './ui';
 import GameResultShare from './GameResultShare';
+import TrainingItemToast from './TrainingItemToast';
 import useRefreshOnReturn from '@/hooks/useRefreshOnReturn';
 import { puzzleRequest } from '@/lib/puzzle-request.mjs';
 import { puzzleTime } from '@/lib/sliding-puzzle.mjs';
@@ -381,6 +382,7 @@ function Training() {
             }}
           >
             <span className="training-sector">테르미니드 소탕 구역</span>
+            {view?.id && <TrainingItemToast key={view.id} drops={view.itemDrops} />}
             {view?.enemies.map((enemy) => {
               const type = trainingEnemies[enemy.kind],
                 position = trainingEnemyPosition(enemy, view.clock);
