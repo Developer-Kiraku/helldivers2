@@ -5,6 +5,7 @@ import { rpsHandLevel } from '../rps-enhancement.mjs';
 import { puzzleMonth } from '../sliding-puzzle.mjs';
 import { transferGamePoints } from './points.mjs';
 import { isRankingExcluded } from './ranking-policy.mjs';
+import { awardTrainingDrops } from './enhancement-items.mjs';
 
 export const compareTrainingRecords = (a, b) =>
   b.points - a.points ||
@@ -56,6 +57,7 @@ function settle(db, actor, run, now) {
       counts: run.counts,
       income: run.income,
       reason: run.reason,
+      itemDrops: run.itemDrops || [],
     };
     db.trainingRecords.push(record);
     transferGamePoints(db, actor.id, 'extermination:' + run.id, record.points, run.id);
@@ -165,6 +167,7 @@ export function handleTraining(db, actor, segments, method, input) {
     advanceTraining(run, input.at);
     if (now - Date.parse(run.issuedAt) > 3600000 && run.status !== 'finished')
       applyTrainingEvent(run, { type: 'stop', t: run.lastTime });
+    awardTrainingDrops(db, actor, stored, run);
     settle(db, actor, run, now);
     run.sequence++;
     run.lastPacket = hash;

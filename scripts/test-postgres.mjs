@@ -250,6 +250,36 @@ try {
   console.log(
     'PASS: PostgreSQL import, migration, nested polls, two-pool concurrency, rollback, expiry on rejected requests, record removal and reconnect persistence',
   );
+  const { grantRequestedTrialItems, changeEnhancementItem } =
+    await import('../src/lib/server/enhancement-items.mjs');
+  await postgresTransaction(pool, (db) => {
+    db.users.push({ id: 'item-owner', status: 'active' });
+    db.ownerSetup = { ownerId: 'item-owner' };
+    assert.equal(grantRequestedTrialItems(db), true);
+  });
+  await Promise.all(
+    [pool, other].map((connection) =>
+      postgresTransaction(connection, (db) => {
+        changeEnhancementItem(
+          db,
+          db.users.find((user) => user.id === 'item-owner'),
+          'boost10',
+          -1,
+          'test-item-use',
+        );
+      }),
+    ),
+  );
+  await pool.end();
+  pool = createPool(url.href);
+  await postgresTransaction(pool, (db) => {
+    assert.equal(grantRequestedTrialItems(db), false);
+    assert.equal(db.users.find((user) => user.id === 'item-owner').rpsItems.boost10, 2);
+    assert.equal(db.enhancementItemLedger.filter((row) => row.id === 'test-item-use').length, 1);
+  });
+  console.log(
+    'PASS enhancement inventory and grant/consumption ledger survive two-pool replay and reconnect without refills',
+  );
 } finally {
   await pool.end();
   await other.end();

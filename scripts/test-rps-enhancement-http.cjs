@@ -31,6 +31,37 @@ module.exports = async ({ guest, admin, member, file }) => {
     1,
   );
   assert.equal((await member.call('/api/games/rps')).data.hand.level, 1);
+  const original = await fs.readFile(file, 'utf8');
+  try {
+    const fixture = JSON.parse(original);
+    const user = fixture.users.find((row) => row.id === 'u-user1');
+    user.rpsHand = { level: 10, version: 100 };
+    user.rpsItems = { protect: 3, boost5: 3, boost10: 3 };
+    fixture.rpsEnhancements = fixture.rpsEnhancements.filter((row) => row.userId !== user.id);
+    await fs.writeFile(file, JSON.stringify(fixture));
+    const packet = { requestId: randomUUID(), expectedVersion: 100, item: 'boost10' };
+    const results = await Promise.all(
+      Array.from({ length: 5 }, () => member.call(base, 'POST', packet)),
+    );
+    for (const reply of results) assert.deepEqual(reply.data, results[0].data);
+    assert.equal(results[0].data.result.successPercent, 70);
+    assert.equal(results[0].data.inventory.boost10, 2);
+    assert.equal(results[0].data.hand.version, 101);
+    assert.equal(
+      (await member.call(base, 'POST', { ...packet, item: 'boost5' })).data.inventory.boost5,
+      3,
+    );
+    assert.equal((await member.call(base)).data.inventory.boost10, 2);
+    const persisted = JSON.parse(await fs.readFile(file, 'utf8'));
+    assert.equal(
+      persisted.enhancementItemLedger.filter(
+        (row) => row.id === `enhance-use:u-user1:${packet.requestId}`,
+      ).length,
+      1,
+    );
+  } finally {
+    await fs.writeFile(file, original);
+  }
   console.log(
     'PASS: enhancement HTTP auth/CSRF, concurrent retry, exact server charge, game sync, persistence and private receipts',
   );

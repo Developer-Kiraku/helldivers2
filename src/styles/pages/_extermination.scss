@@ -441,6 +441,21 @@
     color: var(--hd-color-text-muted);
   }
 }
+.training-item-loot {
+  padding: 14px;
+  margin: 16px 0;
+  border: 1px solid var(--hd-color-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--hd-color-accent) 5%, var(--hd-color-input));
+  font-size: var(--hd-font-size-12);
+  > strong,
+  a {
+    color: var(--hd-color-accent);
+  }
+  p {
+    margin: 8px 0;
+  }
+}
 .training-result,
 .training-ranking {
   margin-top: 24px;

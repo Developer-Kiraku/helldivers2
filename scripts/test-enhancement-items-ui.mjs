@@ -1,0 +1,140 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { build } from 'esbuild';
+import { JSDOM } from 'jsdom';
+const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost' }),
+  saved = new Map();
+for (const key of [
+  'window',
+  'document',
+  'navigator',
+  'HTMLElement',
+  'Node',
+  'Event',
+  'sessionStorage',
+]) {
+  saved.set(key, Object.getOwnPropertyDescriptor(globalThis, key));
+  Object.defineProperty(globalThis, key, { configurable: true, value: dom.window[key] });
+}
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+const require = createRequire(import.meta.url),
+  React = require('react'),
+  { createRoot } = require('react-dom/client');
+const directory = await fs.mkdtemp(path.resolve('work/item-ui-'));
+let root;
+try {
+  const outfile = path.join(directory, 'ui.cjs');
+  await build({
+    entryPoints: ['src/components/RpsHandEnhancement.jsx'],
+    outfile,
+    bundle: true,
+    platform: 'node',
+    format: 'cjs',
+    packages: 'external',
+    jsx: 'automatic',
+    alias: { '@': path.resolve('src') },
+    plugins: [
+      {
+        name: 'ui',
+        setup(builder) {
+          builder.onResolve(
+            { filter: /^(\.\/CommunityProvider|\.\/ui|\.\/GameResultShare)$/ },
+            (args) => ({ path: args.path, namespace: 'stub' }),
+          );
+          builder.onLoad({ filter: /.*/, namespace: 'stub' }, (args) => ({
+            resolveDir: process.cwd(),
+            contents:
+              args.path === './CommunityProvider'
+                ? 'export const useCommunity=()=>window.context;'
+                : args.path === './GameResultShare'
+                  ? 'export default ()=>null;'
+                  : 'import React from "react"; export const Button=props=>React.createElement("button",props);',
+          }));
+        },
+      },
+    ],
+  });
+  const Hand = require(outfile).default;
+  let state = {
+    hand: { level: 10, version: 0 },
+    points: { current: 5000, total: 5000 },
+    inventory: { protect: 3, boost5: 3, boost10: 3 },
+    result: null,
+  };
+  let nextAt = 0;
+  const requests = [];
+  window.context = {
+    user: { id: 'tester' },
+    role: 'member',
+    actualRole: 'member',
+    syncPoints: () => {},
+    api: async (url, options) => {
+      if (options?.method === 'POST') {
+        assert.ok(Date.now() >= nextAt, 'A re-enabled button must respect the server cooldown');
+        assert.equal(
+          options.body.expectedVersion,
+          state.hand.version,
+          'Every click uses the latest confirmed version',
+        );
+        requests.push(options.body);
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        nextAt = Date.now() + 1200;
+        state = {
+          ...state,
+          hand: { level: state.hand.level + 1, version: state.hand.version + 1 },
+          inventory: { ...state.inventory },
+          result: {
+            requestId: options.body.requestId,
+            from: state.hand.level,
+            to: state.hand.level + 1,
+            success: true,
+            itemConsumed: Boolean(options.body.item),
+          },
+        };
+        if (options.body.item) state.inventory[options.body.item]--;
+      }
+      return structuredClone(state);
+    },
+  };
+  root = createRoot(document.getElementById('root'));
+  await React.act(async () => root.render(React.createElement(Hand)));
+  const option = [...document.querySelectorAll('.hand-item-options button')].find((button) =>
+    button.textContent.includes('+5%p'),
+  );
+  await React.act(async () => option.click());
+  assert.match(document.querySelector('.hand-forge-success').textContent, /65%/);
+  const click = () =>
+    React.act(async () => {
+      document.querySelector('.hand-forge-button').click();
+      document.querySelector('.hand-forge-button').click();
+    });
+  await click();
+  for (let i = 0; i < 45 && document.querySelector('.hand-forge-button').disabled; i++)
+    await React.act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
+  assert.equal(requests.length, 1);
+  assert.equal(state.inventory.boost5, 2);
+  assert.equal(document.querySelector('.hand-forge-button').disabled, false);
+  await click();
+  for (let i = 0; i < 45 && document.querySelector('.hand-forge-button').disabled; i++)
+    await React.act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
+  assert.equal(requests.length, 2);
+  assert.equal(
+    requests[1].item,
+    null,
+    'Item selection is one-use, not automatic repeated consumption',
+  );
+  assert.ok(!document.querySelector('[role=alert]'));
+  console.log(
+    'PASS item selection and displayed boost, delayed-network rapid repeat clicks, latest version, cooldown, double-click deduplication and one-use selection',
+  );
+} finally {
+  if (root) await React.act(async () => root.unmount());
+  dom.window.close();
+  for (const [key, descriptor] of saved) {
+    if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+    else delete globalThis[key];
+  }
+  await fs.rm(directory, { recursive: true, force: true });
+}

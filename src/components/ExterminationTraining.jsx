@@ -18,6 +18,7 @@ import GameResultShare from './GameResultShare';
 import useRefreshOnReturn from '@/hooks/useRefreshOnReturn';
 import { puzzleRequest } from '@/lib/puzzle-request.mjs';
 import { puzzleTime } from '@/lib/sliding-puzzle.mjs';
+import { enhancementItems } from '@/lib/enhancement-items.mjs';
 import {
   trainingEnemies,
   trainingStage,
@@ -624,6 +625,21 @@ function Training() {
             {number(view?.points)} <small>P</small>
           </strong>
           <p>공격을 허용하면 몹별로 HP가 감소합니다. 다음 단계에서 HP 5를 회복합니다.</p>
+          <p>차저·타이탄·드래곤 로치 처치 시 아이템 드롭 1%. 드롭 중 10%는 성공 +10%p권입니다.</p>
+          {view?.itemDrops?.length > 0 && (
+            <div className="training-item-loot" role="status">
+              <strong>획득한 강화 아이템</strong>
+              {enhancementItems.map((item) => {
+                const count = view.itemDrops.filter((drop) => drop.item === item.id).length;
+                return count ? (
+                  <p key={item.id}>
+                    {item.name} <b>×{count}</b>
+                  </p>
+                ) : null;
+              })}
+              <Link href="/games/hand-enhancement">손강화에서 사용하기 →</Link>
+            </div>
+          )}
           <div className="training-roster">
             {trainingEnemies.map((enemy, index) => (
               <div key={enemy.id}>
@@ -645,6 +661,22 @@ function Training() {
           <h2>
             <Skull size={22} /> 처치별 전투 기록
           </h2>
+          {result.record.itemDrops?.length > 0 && (
+            <div className="training-item-loot">
+              <strong>보관함에 저장한 아이템</strong>
+              {enhancementItems.map((item) => {
+                const count = result.record.itemDrops.filter(
+                  (drop) => drop.item === item.id,
+                ).length;
+                return count ? (
+                  <p key={item.id}>
+                    {item.name} ×{count}
+                  </p>
+                ) : null;
+              })}
+              <Link href="/games/hand-enhancement">손강화에서 사용하기 →</Link>
+            </div>
+          )}
           <p>이번 도전에서 처치한 적과 획득한 포인트입니다.</p>
           <ul>
             {trainingEnemies.map(

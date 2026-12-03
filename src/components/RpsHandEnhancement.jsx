@@ -8,6 +8,7 @@ import { useCommunity } from './CommunityProvider';
 import { rpsHandStages, rpsMaxHandLevel } from '@/lib/rps-enhancement.mjs';
 import { rpsHandWinBonusTiers } from '@/lib/rps-rules.mjs';
 import { handAppearance, handArtworkUrl } from '@/lib/hand-artwork.mjs';
+import { enhancementItems } from '@/lib/enhancement-items.mjs';
 
 const number = (value) => value.toLocaleString('ko-KR');
 
@@ -65,6 +66,8 @@ export default function RpsHandEnhancement() {
     [busy, setBusy] = useState(false),
     [pending, setPending] = useState(null),
     [error, setError] = useState('');
+  const [selectedItem, setSelectedItem] = useState('');
+  const latestData = useRef(null);
   const alive = useRef(true),
     locked = useRef(false),
     pendingRef = useRef(null),
@@ -86,6 +89,7 @@ export default function RpsHandEnhancement() {
   );
   const apply = useCallback(
     (result) => {
+      latestData.current = result;
       setData(result);
       syncPoints(user.id, result.points);
     },
@@ -102,6 +106,7 @@ export default function RpsHandEnhancement() {
       apply(result);
       if (packet && result.result?.requestId === packet.requestId) {
         remember(null);
+        setSelectedItem('');
         setError('');
       }
     } catch (err) {
@@ -112,8 +117,10 @@ export default function RpsHandEnhancement() {
     alive.current = true;
     try {
       const saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
-      if (saved && typeof saved.requestId === 'string' && Number.isInteger(saved.expectedVersion))
+      if (saved && typeof saved.requestId === 'string' && Number.isInteger(saved.expectedVersion)) {
         remember(saved);
+        setSelectedItem(saved.item || '');
+      }
     } catch {
       /* Fall back to server state. */
     }
@@ -124,7 +131,8 @@ export default function RpsHandEnhancement() {
     };
   }, [storageKey, refresh, remember]);
   async function enhance() {
-    if (locked.current || !data || role !== actualRole) return;
+    const current = latestData.current;
+    if (locked.current || !current || role !== actualRole) return;
     locked.current = true;
     ++revision.current;
     setBusy(true);
@@ -132,7 +140,8 @@ export default function RpsHandEnhancement() {
     setData((current) => ({ ...current, result: null }));
     const packet = pendingRef.current || {
       requestId: crypto.randomUUID(),
-      expectedVersion: data.hand.version,
+      expectedVersion: current.hand.version,
+      item: selectedItem || null,
     };
     remember(packet);
     const started = Date.now(),
@@ -145,15 +154,17 @@ export default function RpsHandEnhancement() {
         signal: controller.signal,
       });
       await new Promise((resolve) =>
-        setTimeout(resolve, Math.max(0, 1300 - (Date.now() - started))),
+        setTimeout(resolve, Math.max(1200, 1300 - (Date.now() - started))),
       );
       if (!alive.current) return;
       apply(result);
       remember(null);
+      setSelectedItem('');
     } catch (err) {
       if (!alive.current) return;
       if (err.status >= 400 && err.status < 500) {
         remember(null);
+        setSelectedItem('');
         void refresh();
       }
       setError(
@@ -172,6 +183,8 @@ export default function RpsHandEnhancement() {
     next = rpsHandStages[level + 1],
     result = data?.result;
   const wallet = data?.points.current ?? 0;
+  const selected = enhancementItems.find((item) => item.id === selectedItem);
+  const shownChance = next ? Math.min(100, next.successPercent + (selected?.bonus || 0)) : 100;
   const effect = busy ? 'is-forging' : result ? (result.success ? 'is-success' : 'is-failure') : '';
   return (
     <section className="hand-enhancement-page rps-enhancement-modal">
@@ -197,7 +210,7 @@ export default function RpsHandEnhancement() {
           <p className="hand-forge-success">
             {next ? (
               <>
-                강화 성공 확률 <strong>{next.successPercent}%</strong>
+                강화 성공 확률 <strong>{shownChance}%</strong>
               </>
             ) : (
               '최고 강화 달성'
@@ -220,6 +233,8 @@ export default function RpsHandEnhancement() {
                   +{result.from} → +{result.to}
                 </strong>
                 {!result.success && result.from === result.to && ' · 단계 유지'}
+                {result.protected && ' · 방지권 적용'}
+                {result.itemConsumed && ' · 아이템 1개 사용'}
               </span>
             </>
           ) : (
@@ -229,6 +244,42 @@ export default function RpsHandEnhancement() {
           )}
         </div>
       </div>
+      <fieldset
+        className="hand-item-inventory"
+        disabled={busy || Boolean(pending) || role !== actualRole || !next}
+      >
+        <legend>
+          <Shield size={17} /> 강화 아이템
+        </legend>
+        <p>차저·타이탄·드래곤 로치 처치 시 1% 확률로 획득합니다. 이번 강화에 1종을 선택하세요.</p>
+        <div className="hand-item-options">
+          <button type="button" aria-pressed={!selectedItem} onClick={() => setSelectedItem('')}>
+            아이템 사용 안 함
+          </button>
+          {enhancementItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={selectedItem === item.id}
+              disabled={
+                !data?.inventory?.[item.id] || (item.id === 'protect' && !next?.failureDrop)
+              }
+              onClick={() => setSelectedItem(item.id)}
+            >
+              <strong>
+                {item.name}
+                <span>{number(data?.inventory?.[item.id] || 0)}개</span>
+              </strong>
+              <small>{item.description}</small>
+            </button>
+          ))}
+        </div>
+        {selected?.bonus > 0 && (
+          <p className="hand-item-preview">
+            이번 성공률 {next?.successPercent}% → {shownChance}% (최대 100%)
+          </p>
+        )}
+      </fieldset>
       {next ? (
         <>
           <div className="hand-forge-next">
@@ -254,6 +305,7 @@ export default function RpsHandEnhancement() {
             type="button"
             className="hand-forge-button"
             disabled={!data || busy || role !== actualRole || (!pending && wallet < next.cost)}
+            aria-busy={busy}
             onClick={enhance}
           >
             {pending && !busy ? <RotateCcw size={18} /> : <Sparkles size={18} />}
@@ -304,7 +356,7 @@ export default function RpsHandEnhancement() {
           씩 단계마다 승리 확률이 누적 상승합니다. 증가분만큼 무승부와 패배 확률이 함께 줄어듭니다.
         </p>
         <p>
-          도전하는 목표 단계 기준으로 +1~5 실패 시 유지, +6~10 실패 시 -1강, +11~20 실패 시
+          도전하는 목표 단계 기준으로 +1~5 실패 시 유지, +6~10 실패 시 -1강, +11~30 실패 시
           -2강입니다. 성공·실패 모두 비용을 사용하며 도전 횟수는 소모하지 않습니다.
         </p>
         <div className="hand-forge-table">

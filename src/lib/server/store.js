@@ -15,6 +15,7 @@ import { settleTestPlayerSessions } from './test-player';
 import { settlePuzzleRewards } from './puzzle-rewards.mjs';
 import { resetPuzzleRankings } from './puzzle-ranking-reset.mjs';
 import { awardRpsPostAttempt } from './rps-attempts.mjs';
+import { grantRequestedTrialItems } from './enhancement-items.mjs';
 
 const shared = globalThis;
 shared.__hdJsonQueue ||= Promise.resolve();
@@ -129,6 +130,7 @@ async function load() {
 // One process owns this JSON store. Every read/write joins the same queue.
 // Replace these repository functions when moving to MariaDB/PostgreSQL.
 function settleStore(db) {
+  const trialItemsChanged = grantRequestedTrialItems(db);
   const puzzleResetChanged = resetPuzzleRankings(db);
   const probationChanged = settleProbation(db);
   const pointsChanged = awardExistingMemberPoints(db);
@@ -136,6 +138,7 @@ function settleStore(db) {
   const testSessionsChanged = settleTestPlayerSessions(db);
   const puzzleRewardsChanged = settlePuzzleRewards(db);
   return (
+    trialItemsChanged ||
     puzzleResetChanged ||
     probationChanged ||
     pointsChanged ||
@@ -159,6 +162,7 @@ export const operationalCollections = [
   'dicePresence',
   'trainingRuns',
   'trainingRecords',
+  'enhancementItemLedger',
 ];
 export function transaction(callback, write = true, options = {}) {
   if (process.env.DATABASE_URL) {
