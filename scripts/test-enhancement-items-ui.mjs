@@ -40,7 +40,7 @@ try {
         name: 'ui',
         setup(builder) {
           builder.onResolve(
-            { filter: /^(\.\/CommunityProvider|\.\/ui|\.\/GameResultShare)$/ },
+            { filter: /^(\.\/CommunityProvider|\.\/ui|\.\/GameResultShare|\.\/Modal)$/ },
             (args) => ({ path: args.path, namespace: 'stub' }),
           );
           builder.onLoad({ filter: /.*/, namespace: 'stub' }, (args) => ({
@@ -50,7 +50,9 @@ try {
                 ? 'export const useCommunity=()=>window.context;'
                 : args.path === './GameResultShare'
                   ? 'export default ()=>null;'
-                  : 'import React from "react"; export const Button=props=>React.createElement("button",props);',
+                  : args.path === './Modal'
+                    ? 'import React from "react";export default ({title,children,footer,onClose})=>React.createElement("div",{role:"dialog"},React.createElement("h2",{},title),React.createElement("button",{onClick:onClose},"닫기"),children,footer);'
+                    : 'import React from "react"; export const Button=props=>React.createElement("button",props);',
           }));
         },
       },
@@ -100,10 +102,41 @@ try {
   };
   root = createRoot(document.getElementById('root'));
   await React.act(async () => root.render(React.createElement(Hand)));
+  assert.equal(
+    document.querySelector('.hand-item-options'),
+    null,
+    'Inventory stays compact until opened',
+  );
+  assert.match(document.querySelector('.hand-item-trigger').textContent, /총 9개/);
+  await React.act(async () => document.querySelector('.hand-item-trigger').click());
   const option = [...document.querySelectorAll('.hand-item-options button')].find((button) =>
     button.textContent.includes('+5%p'),
   );
   await React.act(async () => option.click());
+  assert.match(
+    document.querySelector('.hand-forge-success').textContent,
+    /60%/,
+    'Draft selection waits for Apply',
+  );
+  await React.act(async () =>
+    [...document.querySelectorAll('[role=dialog] button')]
+      .find((button) => button.textContent === '취소')
+      .click(),
+  );
+  assert.equal(document.querySelector('[role=dialog]'), null);
+  assert.match(document.querySelector('.hand-item-applied').textContent, /미사용/);
+  await React.act(async () => document.querySelector('.hand-item-trigger').click());
+  await React.act(async () =>
+    [...document.querySelectorAll('.hand-item-options button')]
+      .find((button) => button.textContent.includes('+5%p'))
+      .click(),
+  );
+  await React.act(async () =>
+    [...document.querySelectorAll('[role=dialog] button')]
+      .find((button) => button.textContent === '적용하기')
+      .click(),
+  );
+  assert.equal(document.querySelector('[role=dialog]'), null);
   assert.match(document.querySelector('.hand-forge-success').textContent, /65%/);
   const click = () =>
     React.act(async () => {
@@ -115,6 +148,7 @@ try {
     await React.act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
   assert.equal(requests.length, 1);
   assert.equal(state.inventory.boost5, 2);
+  assert.match(document.querySelector('.hand-item-trigger').textContent, /총 8개/);
   assert.equal(document.querySelector('.hand-forge-button').disabled, false);
   await click();
   for (let i = 0; i < 45 && document.querySelector('.hand-forge-button').disabled; i++)

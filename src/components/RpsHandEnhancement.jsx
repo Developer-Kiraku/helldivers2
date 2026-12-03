@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Sparkles, ArrowRight, Shield, Flame, RotateCcw } from 'lucide-react';
 import { Button } from './ui';
 import GameResultShare from './GameResultShare';
+import Modal from './Modal';
 import { useCommunity } from './CommunityProvider';
 import { rpsHandStages, rpsMaxHandLevel } from '@/lib/rps-enhancement.mjs';
 import { rpsHandWinBonusTiers } from '@/lib/rps-rules.mjs';
@@ -67,6 +68,8 @@ export default function RpsHandEnhancement() {
     [pending, setPending] = useState(null),
     [error, setError] = useState('');
   const [selectedItem, setSelectedItem] = useState('');
+  const [itemPickerOpen, setItemPickerOpen] = useState(false);
+  const [draftItem, setDraftItem] = useState('');
   const latestData = useRef(null);
   const alive = useRef(true),
     locked = useRef(false),
@@ -184,6 +187,14 @@ export default function RpsHandEnhancement() {
     result = data?.result;
   const wallet = data?.points.current ?? 0;
   const selected = enhancementItems.find((item) => item.id === selectedItem);
+  const draft = enhancementItems.find((item) => item.id === draftItem);
+  const totalItems = enhancementItems.reduce(
+    (sum, item) => sum + (data?.inventory?.[item.id] || 0),
+    0,
+  );
+  const pickerDisabled = busy || Boolean(pending) || role !== actualRole || !next;
+  const draftUnavailable =
+    draft && (!data?.inventory?.[draft.id] || (draft.id === 'protect' && !next?.failureDrop));
   const shownChance = next ? Math.min(100, next.successPercent + (selected?.bonus || 0)) : 100;
   const effect = busy ? 'is-forging' : result ? (result.success ? 'is-success' : 'is-failure') : '';
   return (
@@ -244,42 +255,97 @@ export default function RpsHandEnhancement() {
           )}
         </div>
       </div>
-      <fieldset
-        className="hand-item-inventory"
-        disabled={busy || Boolean(pending) || role !== actualRole || !next}
+      <Button
+        type="button"
+        className="hand-item-trigger"
+        disabled={!data || pickerDisabled}
+        aria-haspopup="dialog"
+        aria-expanded={itemPickerOpen}
+        onClick={() => {
+          setDraftItem(selectedItem);
+          setItemPickerOpen(true);
+        }}
       >
-        <legend>
-          <Shield size={17} /> 강화 아이템
-        </legend>
-        <p>차저·타이탄·드래곤 로치 처치 시 1% 확률로 획득합니다. 이번 강화에 1종을 선택하세요.</p>
-        <div className="hand-item-options">
-          <button type="button" aria-pressed={!selectedItem} onClick={() => setSelectedItem('')}>
-            아이템 사용 안 함
-          </button>
-          {enhancementItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={selectedItem === item.id}
-              disabled={
-                !data?.inventory?.[item.id] || (item.id === 'protect' && !next?.failureDrop)
-              }
-              onClick={() => setSelectedItem(item.id)}
-            >
-              <strong>
-                {item.name}
-                <span>{number(data?.inventory?.[item.id] || 0)}개</span>
-              </strong>
-              <small>{item.description}</small>
-            </button>
-          ))}
-        </div>
-        {selected?.bonus > 0 && (
-          <p className="hand-item-preview">
-            이번 성공률 {next?.successPercent}% → {shownChance}% (최대 100%)
+        <Shield size={19} />
+        <span>
+          <strong>
+            강화 아이템 <b>총 {number(totalItems)}개</b>
+          </strong>
+          <small>
+            방지 {number(data?.inventory?.protect || 0)} · +5%p{' '}
+            {number(data?.inventory?.boost5 || 0)} · +10%p {number(data?.inventory?.boost10 || 0)}
+          </small>
+        </span>
+        <ArrowRight size={17} />
+      </Button>
+      <p className="hand-item-applied" role="status">
+        {selected ? `이번 강화 적용: ${selected.name}` : '이번 강화: 아이템 미사용'}
+      </p>
+      {itemPickerOpen && (
+        <Modal
+          title="강화 아이템 선택"
+          className="hand-item-modal"
+          onClose={() => setItemPickerOpen(false)}
+          footer={
+            <>
+              <Button type="button" onClick={() => setItemPickerOpen(false)}>
+                취소
+              </Button>
+              <Button
+                type="button"
+                className="primary"
+                disabled={pickerDisabled || Boolean(draftUnavailable)}
+                onClick={() => {
+                  setSelectedItem(draftItem);
+                  setItemPickerOpen(false);
+                }}
+              >
+                적용하기
+              </Button>
+            </>
+          }
+        >
+          <fieldset className="hand-item-inventory" disabled={pickerDisabled}>
+            <legend>
+              <Shield size={17} /> 강화 아이템
+            </legend>
+            <p>
+              차저·타이탄·드래곤 로치 처치 시 1% 확률로 획득합니다. 이번 강화에 1종을 선택하세요.
+            </p>
+            <div className="hand-item-options">
+              <button type="button" aria-pressed={!draftItem} onClick={() => setDraftItem('')}>
+                아이템 사용 안 함
+              </button>
+              {enhancementItems.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={draftItem === item.id}
+                  disabled={
+                    !data?.inventory?.[item.id] || (item.id === 'protect' && !next?.failureDrop)
+                  }
+                  onClick={() => setDraftItem(item.id)}
+                >
+                  <strong>
+                    {item.name}
+                    <span>{number(data?.inventory?.[item.id] || 0)}개</span>
+                  </strong>
+                  <small>{item.description}</small>
+                </button>
+              ))}
+            </div>
+            {next && draft?.bonus > 0 && (
+              <p className="hand-item-preview">
+                이번 성공률 {next?.successPercent}% →{' '}
+                {Math.min(100, next.successPercent + draft.bonus)}% (최대 100%)
+              </p>
+            )}
+          </fieldset>
+          <p className="hand-item-modal-hint">
+            적용하기는 아이템 선택만 저장합니다. 실제 강화 시 규칙에 따라 1개를 소모합니다.
           </p>
-        )}
-      </fieldset>
+        </Modal>
+      )}
       {next ? (
         <>
           <div className="hand-forge-next">
