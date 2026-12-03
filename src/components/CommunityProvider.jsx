@@ -80,12 +80,14 @@ export function CommunityProvider({ children, initialUser = null, apiPrefix = ''
   }, []);
   const api = useCallback(
     async (path, options = {}) => {
+      const { onResponse, ...requestOptions } = options;
       const response = await fetch(`/api/${apiPrefix}${path}`, {
-        ...options,
+        ...requestOptions,
         cache: 'no-store',
         headers: { 'Content-Type': 'application/json', ...options.headers },
         body: options.body === undefined ? undefined : JSON.stringify(options.body),
       });
+      onResponse?.(response);
       const data = await response.json();
       if (!response.ok) {
         if (response.status === 401 && !path.startsWith('auth/')) {

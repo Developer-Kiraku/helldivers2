@@ -78,6 +78,21 @@ try {
   globalThis.fetch = async () => bootstrap();
   await mount(member);
   assert.match(document.body.textContent, /페이지 내용/);
+  let responseObserved = false;
+  globalThis.fetch = async (url, options) => {
+    assert.equal(options.onResponse, undefined, 'Response callbacks stay outside fetch options');
+    return {
+      ...response(200, { confirmed: true }),
+      headers: new Headers({ 'X-Enhancement-Retry-After-Ms': '0' }),
+    };
+  };
+  const observed = await context.api('games/rps/enhance', {
+    onResponse: (reply) => {
+      responseObserved = reply.headers.get('X-Enhancement-Retry-After-Ms') === '0';
+    },
+  });
+  assert.ok(responseObserved);
+  assert.equal(observed.confirmed, true);
   globalThis.fetch = async () =>
     response(200, { user: member, stats: { totalMembers: 1 }, unreadMessages: 3 });
   await React.act(async () => context.refresh());

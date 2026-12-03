@@ -16,6 +16,11 @@ module.exports = async ({ guest, admin, member, file }) => {
     Array.from({ length: 5 }, () => member.call(base, 'POST', input)),
   );
   for (const reply of replies) assert.deepEqual(reply.data, replies[0].data);
+  for (const reply of replies) {
+    const remaining = Number(reply.response.headers.get('X-Enhancement-Retry-After-Ms'));
+    assert.ok(reply.response.headers.has('X-Enhancement-Retry-After-Ms'));
+    assert.ok(remaining >= 0 && remaining <= 125);
+  }
   const after = replies[0].data;
   assert.equal(after.hand.level, 1);
   assert.equal(after.points.current, before.points.current - 50);

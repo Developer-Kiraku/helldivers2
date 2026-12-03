@@ -124,7 +124,7 @@ try {
   restored.user = restored.db.users[0];
   assert.equal(play(restored, request).result.to, 1);
   for (let target = 1; target <= 30; target++) {
-    const durationMs = target <= 5 ? 500 : target <= 10 ? 750 : target <= 15 ? 1000 : 1250;
+    const durationMs = target <= 5 ? 250 : target <= 10 ? 500 : target <= 15 ? 750 : 1000;
     assert.deepEqual(rpsEnhancementTiming(target), { durationMs, retryMs: durationMs / 2 });
     const faster = make(target - 1);
     const firstFastRequest = packet();

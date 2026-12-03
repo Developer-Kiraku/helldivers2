@@ -1,7 +1,7 @@
 export const rpsMaxHandLevel = 30;
 export function rpsEnhancementTiming(targetLevel) {
   const durationMs =
-    targetLevel <= 5 ? 500 : targetLevel <= 10 ? 750 : targetLevel <= 15 ? 1000 : 1250;
+    targetLevel <= 5 ? 250 : targetLevel <= 10 ? 500 : targetLevel <= 15 ? 750 : 1000;
   return { durationMs, retryMs: durationMs / 2 };
 }
 const names = [

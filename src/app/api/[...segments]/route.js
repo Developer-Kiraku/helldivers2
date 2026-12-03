@@ -32,6 +32,7 @@ import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { transaction, readStore, audit, operationalCollections } from '@/lib/server/store';
 import { config } from '@/lib/server/config';
+import { rpsEnhancementTiming } from '@/lib/rps-enhancement.mjs';
 import { auditLogList } from '@/lib/server/audit-logs.mjs';
 import { isMuted, muteDurations, muteExpiry, muteNotice } from '@/lib/member-mute.mjs';
 import { mutedComment } from '@/lib/server/muted-comment.mjs';
@@ -921,6 +922,14 @@ async function handler(request, context) {
       fail(404, '요청한 API를 찾을 수 없습니다.');
     }, write);
     const response = json(result);
+    if (path === 'games/rps/enhance' && result.result) {
+      const retryMs = rpsEnhancementTiming(result.result.from + 1).retryMs;
+      // Calculate after the transaction commits, including database save time.
+      response.headers.set(
+        'X-Enhancement-Retry-After-Ms',
+        String(Math.max(0, result.result.createdAt + retryMs - Date.now())),
+      );
+    }
     if (path === 'profile' && method === 'DELETE') clearSessionCookie(response);
     return response;
   } catch (error) {

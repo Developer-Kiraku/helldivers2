@@ -66,6 +66,7 @@ try {
     result: null,
   };
   let nextAt = 0;
+  let responseAt = 0;
   const requests = [];
   window.context = {
     user: { id: 'tester' },
@@ -82,7 +83,7 @@ try {
         );
         requests.push(options.body);
         await new Promise((resolve) => setTimeout(resolve, 400));
-        nextAt = Date.now() + 500;
+        nextAt = Date.now() + 375;
         state = {
           ...state,
           hand: { level: state.hand.level + 1, version: state.hand.version + 1 },
@@ -96,6 +97,14 @@ try {
           },
         };
         if (options.body.item) state.inventory[options.body.item]--;
+        // The second response is delayed after the server has already committed.
+        if (requests.length === 2) await new Promise((resolve) => setTimeout(resolve, 2100));
+        responseAt = Date.now();
+        options.onResponse?.({
+          headers: new Headers({
+            'X-Enhancement-Retry-After-Ms': String(Math.max(0, nextAt - Date.now())),
+          }),
+        });
       }
       return structuredClone(state);
     },
@@ -153,12 +162,18 @@ try {
   assert.equal(document.querySelector('.hand-forge-button').disabled, false);
   assert.ok(
     Date.now() - startedAt < 1450,
-    'Stage +11 uses its one-second animation even with a slow response',
+    'Stage +11 uses its 0.75-second animation even with a slow response',
   );
   await click();
+  await React.act(async () => new Promise((resolve) => setTimeout(resolve, 2100)));
+  assert.match(document.querySelector('.hand-forge-result').textContent, /서버 응답을 기다리고/);
+  assert.equal(document.querySelector('.enchanted-hand.is-forging'), null);
   for (let i = 0; i < 45 && document.querySelector('.hand-forge-button').disabled; i++)
     await React.act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
   assert.equal(requests.length, 2);
+  assert.equal(document.querySelector('.hand-forge-button').disabled, false);
+  assert.ok(Date.now() - responseAt < 250, 'A late response must not restart the retry cooldown');
+  assert.match(document.querySelector('.hand-forge-result').textContent, /강화 성공/);
   assert.equal(
     requests[1].item,
     null,

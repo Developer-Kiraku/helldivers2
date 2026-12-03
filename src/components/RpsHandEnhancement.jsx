@@ -68,6 +68,8 @@ export default function RpsHandEnhancement() {
     [busy, setBusy] = useState(false),
     [pending, setPending] = useState(null),
     [error, setError] = useState('');
+  const [coolingDown, setCoolingDown] = useState(false);
+  const [slowResponse, setSlowResponse] = useState(false);
   const [selectedItem, setSelectedItem] = useState('');
   const [itemPickerOpen, setItemPickerOpen] = useState(false);
   const [draftItem, setDraftItem] = useState('');
@@ -140,6 +142,7 @@ export default function RpsHandEnhancement() {
     locked.current = true;
     ++revision.current;
     setBusy(true);
+    setSlowResponse(false);
     setError('');
     setData((current) => ({ ...current, result: null }));
     const packet = pendingRef.current || {
@@ -150,21 +153,40 @@ export default function RpsHandEnhancement() {
     remember(packet);
     const started = Date.now(),
       controller = new AbortController();
+    let retryReadyAt = null;
     const timeout = setTimeout(() => controller.abort(), 15000);
+    const slowTimer = setTimeout(() => {
+      if (alive.current) setSlowResponse(true);
+    }, 2000);
     try {
       const result = await api('games/rps/enhance', {
         method: 'POST',
         body: packet,
         signal: controller.signal,
+        onResponse: (response) => {
+          const value = response.headers.get('X-Enhancement-Retry-After-Ms');
+          const remaining = Number(value);
+          if (value !== null && Number.isFinite(remaining) && remaining >= 0 && remaining <= 1000)
+            retryReadyAt = Date.now() + remaining;
+        },
       });
+      clearTimeout(slowTimer);
+      if (alive.current) setSlowResponse(false);
       const timing = rpsEnhancementTiming((result.result?.from ?? current.hand.level) + 1);
+      retryReadyAt ??= Date.now() + timing.retryMs;
       await new Promise((resolve) =>
-        setTimeout(resolve, Math.max(timing.retryMs, timing.durationMs - (Date.now() - started))),
+        setTimeout(resolve, Math.max(0, timing.durationMs - (Date.now() - started))),
       );
       if (!alive.current) return;
       apply(result);
       remember(null);
       setSelectedItem('');
+      setBusy(false);
+      const remaining = retryReadyAt - Date.now();
+      if (remaining > 0) {
+        setCoolingDown(true);
+        await new Promise((resolve) => setTimeout(resolve, remaining));
+      }
     } catch (err) {
       if (!alive.current) return;
       if (err.status >= 400 && err.status < 500) {
@@ -179,8 +201,11 @@ export default function RpsHandEnhancement() {
       );
     } finally {
       clearTimeout(timeout);
+      clearTimeout(slowTimer);
       locked.current = false;
       if (alive.current) setBusy(false);
+      if (alive.current) setCoolingDown(false);
+      if (alive.current) setSlowResponse(false);
     }
   }
   const level = data?.hand.level || 0,
@@ -194,11 +219,19 @@ export default function RpsHandEnhancement() {
     (sum, item) => sum + (data?.inventory?.[item.id] || 0),
     0,
   );
-  const pickerDisabled = busy || Boolean(pending) || role !== actualRole || !next;
+  const pickerDisabled = busy || coolingDown || Boolean(pending) || role !== actualRole || !next;
   const draftUnavailable =
     draft && (!data?.inventory?.[draft.id] || (draft.id === 'protect' && !next?.failureDrop));
   const shownChance = next ? Math.min(100, next.successPercent + (selected?.bonus || 0)) : 100;
-  const effect = busy ? 'is-forging' : result ? (result.success ? 'is-success' : 'is-failure') : '';
+  const effect = busy
+    ? slowResponse
+      ? ''
+      : 'is-forging'
+    : result
+      ? result.success
+        ? 'is-success'
+        : 'is-failure'
+      : '';
   if (!data && !error) return <GameLoading />;
   return (
     <section className="hand-enhancement-page rps-enhancement-modal">
@@ -234,7 +267,8 @@ export default function RpsHandEnhancement() {
         <div className={`hand-forge-result ${effect}`} role="status" aria-live="polite">
           {busy ? (
             <>
-              <Flame size={18} /> 손에 마력을 새기고 있습니다…
+              <Flame size={18} />{' '}
+              {slowResponse ? '서버 응답을 기다리고 있습니다…' : '손에 마력을 새기고 있습니다…'}
             </>
           ) : result ? (
             <>
@@ -373,13 +407,21 @@ export default function RpsHandEnhancement() {
           <Button
             type="button"
             className="hand-forge-button"
-            disabled={!data || busy || role !== actualRole || (!pending && wallet < next.cost)}
+            disabled={
+              !data ||
+              busy ||
+              coolingDown ||
+              role !== actualRole ||
+              (!pending && wallet < next.cost)
+            }
             aria-busy={busy}
             onClick={enhance}
           >
             {pending && !busy ? <RotateCcw size={18} /> : <Sparkles size={18} />}
             {busy
-              ? '강화 중…'
+              ? slowResponse
+                ? '서버 결과 확인 중…'
+                : '강화 중…'
               : pending
                 ? '강화 결과 다시 확인'
                 : `+${next.level} 강화 · ${number(next.cost)}P`}
