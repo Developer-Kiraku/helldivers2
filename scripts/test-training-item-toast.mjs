@@ -46,10 +46,7 @@ try {
   );
   const drops = [...historical, { item: 'boost5' }, { item: 'boost5' }, { item: 'boost10' }];
   await render(drops);
-  assert.match(
-    document.querySelector('.training-item-toast').textContent,
-    /성공 \+5%p권\+2획득/,
-  );
+  assert.match(document.querySelector('.training-item-toast').textContent, /성공 \+5%p권\+2획득/);
   assert.ok(document.querySelector('.lucide-ticket-plus'), 'Use a ticket icon');
   await render(structuredClone(drops));
   await React.act(async () => new Promise((resolve) => setTimeout(resolve, 1850)));
