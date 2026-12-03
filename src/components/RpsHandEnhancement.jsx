@@ -7,7 +7,7 @@ import GameResultShare from './GameResultShare';
 import GameLoading from './GameLoading';
 import Modal from './Modal';
 import { useCommunity } from './CommunityProvider';
-import { rpsHandStages, rpsMaxHandLevel, rpsEnhancementCooldown } from '@/lib/rps-enhancement.mjs';
+import { rpsHandStages, rpsMaxHandLevel, rpsEnhancementTiming } from '@/lib/rps-enhancement.mjs';
 import { rpsHandWinBonusTiers } from '@/lib/rps-rules.mjs';
 import { handAppearance, handArtworkUrl } from '@/lib/hand-artwork.mjs';
 import { enhancementItems } from '@/lib/enhancement-items.mjs';
@@ -157,11 +157,9 @@ export default function RpsHandEnhancement() {
         body: packet,
         signal: controller.signal,
       });
+      const timing = rpsEnhancementTiming((result.result?.from ?? current.hand.level) + 1);
       await new Promise((resolve) =>
-        setTimeout(
-          resolve,
-          Math.max(rpsEnhancementCooldown, rpsEnhancementCooldown + 50 - (Date.now() - started)),
-        ),
+        setTimeout(resolve, Math.max(timing.retryMs, timing.durationMs - (Date.now() - started))),
       );
       if (!alive.current) return;
       apply(result);

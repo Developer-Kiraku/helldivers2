@@ -1,5 +1,9 @@
 export const rpsMaxHandLevel = 30;
-export const rpsEnhancementCooldown = 600;
+export function rpsEnhancementTiming(targetLevel) {
+  const durationMs =
+    targetLevel <= 5 ? 500 : targetLevel <= 10 ? 750 : targetLevel <= 15 ? 1000 : 1250;
+  return { durationMs, retryMs: durationMs / 2 };
+}
 const names = [
   '여행자의 손',
   '불씨의 손',

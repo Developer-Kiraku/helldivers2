@@ -4,7 +4,11 @@ import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { rpsHandStages, rpsMaxHandLevel } from '../src/lib/rps-enhancement.mjs';
+import {
+  rpsHandStages,
+  rpsMaxHandLevel,
+  rpsEnhancementTiming,
+} from '../src/lib/rps-enhancement.mjs';
 import { handArtworkSvg } from '../src/lib/hand-artwork.mjs';
 
 const directory = await fs.mkdtemp(path.resolve('work/rps-enhancement-'));
@@ -119,13 +123,20 @@ try {
   const restored = JSON.parse(JSON.stringify(f));
   restored.user = restored.db.users[0];
   assert.equal(play(restored, request).result.to, 1);
-  const faster = make();
-  const firstFastRequest = packet();
-  play(faster, firstFastRequest);
-  const secondFastRequest = { ...packet(), expectedVersion: 5 };
-  assert.throws(() => play(faster, secondFastRequest, 0, 5599), { status: 429 });
-  assert.equal(play(faster, firstFastRequest, 0, 5500).hand.version, 5);
-  assert.equal(play(faster, secondFastRequest, 0, 5600).hand.version, 6);
+  for (let target = 1; target <= 30; target++) {
+    const durationMs = target <= 5 ? 500 : target <= 10 ? 750 : target <= 15 ? 1000 : 1250;
+    assert.deepEqual(rpsEnhancementTiming(target), { durationMs, retryMs: durationMs / 2 });
+    const faster = make(target - 1);
+    const firstFastRequest = packet();
+    // Fail to also check that cooldown uses the attempted tier after a level drop.
+    play(faster, firstFastRequest, 99);
+    const secondFastRequest = { ...packet(), expectedVersion: 5 };
+    assert.throws(() => play(faster, secondFastRequest, 0, 5000 + durationMs / 2 - 1), {
+      status: 429,
+    });
+    assert.equal(play(faster, firstFastRequest, 0, 5001).hand.version, 5);
+    assert.equal(play(faster, secondFastRequest, 0, 5000 + durationMs / 2).hand.version, 6);
+  }
   console.log(
     'PASS: enhancement all 30 success distributions, artwork, failure boundaries, costs, max/insufficient/stale/preview guards, retry persistence and ownership',
   );
