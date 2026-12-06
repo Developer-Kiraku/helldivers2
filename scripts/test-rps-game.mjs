@@ -120,6 +120,14 @@ try {
   assert.equal(result.round.profit, 0);
   assert.equal(result.points.current, 10900);
   assert.equal(result.attempts.daily, 4);
+  assert.deepEqual(
+    result.history.map((item) => item.outcome),
+    ['win'],
+  );
+  assert.equal(read().round.outcome, 'draw', 'The current draw result remains available');
+  assert.equal(read().nextPlayableAt, now + 1800, 'Draws still enforce the round cooldown');
+  assert.equal(read(actor, result.round.requestId).round.outcome, 'draw');
+  assert.throws(() => play(), { status: 429 });
   now += 2000;
   result = play(0, 0);
   assert.equal(result.round.multiplier, 1);
@@ -185,6 +193,33 @@ try {
     'Retries work even after attempts are exhausted',
   );
   assert.equal(read().history.length, 5);
+  const recentDecisions = db.rpsRounds
+    .filter((round) => round.userId === actor.id && round.outcome !== 'draw')
+    .slice(-5)
+    .reverse()
+    .map((round) => round.requestId);
+  assert.deepEqual(
+    read().history.map((round) => round.requestId),
+    recentDecisions,
+  );
+  const latestDraw = db.rpsRounds.find(
+    (round) => round.userId === actor.id && round.outcome === 'draw',
+  );
+  for (let i = 0; i < 6; i++) {
+    now += 2000;
+    const requestId = randomUUID();
+    db.rpsRounds.push({ ...latestDraw, id: actor.id + ':' + requestId, requestId, createdAt: now });
+  }
+  assert.deepEqual(
+    read().history.map((round) => round.requestId),
+    recentDecisions,
+    'Draws never displace the five latest wins/losses',
+  );
+  now += 2000;
+  const onlyDraw = play(3000, 0, {}, db.users[1]);
+  assert.equal(onlyDraw.round.outcome, 'draw');
+  assert.deepEqual(onlyDraw.history, [], 'An account with only draws has no recent decisions');
+  assert.equal(read(db.users[1]).nextPlayableAt, now + 1800);
   assert.equal(actor.points.total, 10000);
   // Exhaust the server's complete outcome sample space for each hand and stake.
   // Exhaust tier boundaries against independent expected weights (not the production formula).

@@ -322,6 +322,7 @@ function Game() {
   const handLevel = data?.hand?.level || 0;
   const hand = rpsHandStages[handLevel];
   const outcomeWeights = rpsOutcomeWeights(handLevel);
+  const history = (data?.history || []).filter((item) => item.outcome !== 'draw');
   if (!data && !error) return <GameLoading />;
   return (
     <section className="rps-page">
@@ -495,11 +496,11 @@ function Game() {
               게임 정보 다시 불러오기
             </Button>
           )}
-          {data?.history.length > 0 && (
+          {history.length > 0 && (
             <div className="rps-history">
               <h2>최근 내 승부</h2>
               <ol>
-                {data.history.map((item) => (
+                {history.map((item) => (
                   <li key={item.requestId} className={'outcome-' + item.outcome}>
                     <span>{outcomeLabels[item.outcome]}</span>
                     <small>

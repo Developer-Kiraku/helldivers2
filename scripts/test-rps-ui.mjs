@@ -171,6 +171,31 @@ try {
     React.act(async () =>
       root.render(React.createElement(HandPage, { key: window.rpsContext.user.id })),
     );
+  const historicRound = {
+    requestId: 'draw-history',
+    choice: 'rock',
+    opponent: 'rock',
+    outcome: 'draw',
+    profit: 0,
+  };
+  state.history = [historicRound];
+  await render();
+  assert.equal(
+    document.querySelector('.rps-history'),
+    null,
+    'Only draws do not create a recent results panel',
+  );
+  state.history = [
+    historicRound,
+    { ...historicRound, requestId: 'win-history', outcome: 'win', profit: 100 },
+    { ...historicRound, requestId: 'loss-history', outcome: 'lose', profit: -100 },
+  ];
+  window.rpsContext.user = { id: 'history-check', points: state.points };
+  await render();
+  assert.equal(document.querySelectorAll('.rps-history li').length, 2);
+  assert.equal(document.querySelector('.rps-history .outcome-draw'), null);
+  state = initial();
+  window.rpsContext.user = { id: 'me', points: state.points };
   await render();
   assert.equal(document.querySelector('.rps-stakes [aria-pressed=true]').textContent, '100 P');
   assert.equal(document.querySelectorAll('.rps-stakes button').length, 4);

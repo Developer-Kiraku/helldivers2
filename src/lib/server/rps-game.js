@@ -35,8 +35,10 @@ const publicRound = (round) =>
     ].map((key) => [key, round[key]]),
   );
 function state(db, actor, now, round) {
-  const history = (db.rpsRounds || [])
-    .filter((item) => item.userId === actor.id)
+  const rounds = (db.rpsRounds || []).filter((item) => item.userId === actor.id);
+  const latest = rounds.at(-1);
+  const history = rounds
+    .filter((item) => item.outcome !== 'draw')
     .slice(-5)
     .reverse();
   return {
@@ -44,8 +46,8 @@ function state(db, actor, now, round) {
     attempts: rpsAttempts(actor, now),
     hand: rpsHandState(actor),
     serverTime: now,
-    nextPlayableAt: history.length ? history[0].createdAt + cooldownMs : 0,
-    round: publicRound(round === undefined ? history[0] || null : round),
+    nextPlayableAt: latest ? latest.createdAt + cooldownMs : 0,
+    round: publicRound(round === undefined ? latest || null : round),
     history: history.map(publicRound),
   };
 }
