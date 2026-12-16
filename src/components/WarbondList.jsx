@@ -7,6 +7,7 @@ import { ArrowUpRight, BookOpen, Search, X } from 'lucide-react';
 const filters = [
   ['all', '전체'],
   ['standard', '기본'],
+  ['essential', '핵심'],
   ['premium', '프리미엄'],
   ['legendary', '전설'],
 ];

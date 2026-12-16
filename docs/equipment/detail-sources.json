@@ -1721,6 +1721,95 @@
         "profileLabels": ["직격"],
         "unconfirmedFields": []
       }
+    },
+    {
+      "id": "armor-kinetic-displacement-mitigation",
+      "source": "https://blog.ko.playstation.com/2026/12/02/20261202-helldivers2/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "primary-las-22-shear",
+      "source": "https://helldivers.wiki.gg/wiki/LAS-22_Shear",
+      "checkedAt": "2026-12-16",
+      "combatVerification": {
+        "checkedAt": "2026-12-16",
+        "source": "https://helldivers.wiki.gg/wiki/LAS-22_Shear",
+        "profileLabels": ["기본 빔", "과열 탄 직격", "과열 탄 폭발"],
+        "unconfirmedFields": [
+          "기본 빔.demolition",
+          "과열 탄 직격.demolition",
+          "과열 탄 폭발.demolition"
+        ]
+      }
+    },
+    {
+      "id": "throwable-be-3-hive",
+      "source": "https://helldivers.wiki.gg/wiki/BE-3_Hive",
+      "checkedAt": "2026-12-16",
+      "combatVerification": {
+        "checkedAt": "2026-12-16",
+        "source": "https://helldivers.wiki.gg/wiki/BE-3_Hive",
+        "profileLabels": ["초기 폭발", "미사일 직격", "미사일 폭발"],
+        "unconfirmedFields": ["초기 폭발.demolition"]
+      }
+    },
+    {
+      "id": "booster-frv-support-gunner",
+      "source": "https://helldivers.wiki.gg/wiki/FRV_Support%3A_Gunner",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "booster-frv-support-incinerator",
+      "source": "https://helldivers.wiki.gg/wiki/FRV_Support%3A_Incinerator",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "booster-frv-support-supply",
+      "source": "https://helldivers.wiki.gg/wiki/FRV_Support%3A_Supply",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "primary-ce-96-lasgun",
+      "source": "https://helldivers.wiki.gg/wiki/CE-96_Lasgun",
+      "checkedAt": "2026-12-16",
+      "combatVerification": {
+        "checkedAt": "2026-12-16",
+        "source": "https://helldivers.wiki.gg/wiki/CE-96_Lasgun",
+        "profileLabels": ["빔"],
+        "unconfirmedFields": ["빔.demolition"]
+      }
+    },
+    {
+      "id": "secondary-cqc-63-crysknife",
+      "source": "https://helldivers.wiki.gg/wiki/CQC-63_Crysknife",
+      "checkedAt": "2026-12-16",
+      "combatVerification": {
+        "checkedAt": "2026-12-16",
+        "source": "https://helldivers.wiki.gg/wiki/CQC-63_Crysknife",
+        "profileLabels": ["기본 공격"],
+        "unconfirmedFields": ["기본 공격.demolition"]
+      }
+    },
+    {
+      "id": "stratagem-bom-30-stone-burner",
+      "source": "https://helldivers.wiki.gg/wiki/BOM-30_Stone_Burner",
+      "checkedAt": "2026-12-16",
+      "combatVerification": {
+        "checkedAt": "2026-12-16",
+        "source": "https://helldivers.wiki.gg/wiki/BOM-30_Stone_Burner",
+        "profileLabels": ["폭발"],
+        "unconfirmedFields": ["폭발.demolition"]
+      }
+    },
+    {
+      "id": "stratagem-di-2-shield-piercer",
+      "source": "https://helldivers.wiki.gg/wiki/Stratagem_Previews",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "armor-personal-shield",
+      "source": "https://helldivers.wiki.gg/wiki/Personal_Shield",
+      "checkedAt": "2026-12-16"
     }
   ],
   "combatReview": {
@@ -1729,5 +1818,6 @@
     "basis": "Namu Wiki mirrored projectile/damage tables; live HTML fetched with the system CA trust store.",
     "display": "Frontal penetration; explosion center/outer/shockwave values are separate. Demolition uses the stated base force, not an assertion that every structure can be destroyed.",
     "unknown": "Missing source values remain null and display as unconfirmed. Utility-only shields/flight packs have no combat table."
-  }
+  },
+  "latestUpdate": "2026-12-16"
 }

@@ -3121,4 +3121,189 @@ export default [
       },
     ],
   },
+  {
+    id: 'warbond-helldrivers',
+    slug: 'helldrivers',
+    type: 'essential',
+    price: 700,
+    source: 'https://helldivers.wiki.gg/wiki/Helldrivers_Essential_Warbond',
+    pages: [
+      {
+        number: 1,
+        items: [
+          {
+            equipmentId: 'booster-frv-support-gunner',
+            medals: 45,
+          },
+          {
+            equipmentId: 'booster-frv-support-incinerator',
+            medals: 45,
+          },
+          {
+            rewardId: 'suit-kdm-763-pacesetter',
+            medals: 45,
+          },
+          {
+            rewardId: 'helmet-kdm-763-pacesetter',
+            medals: 30,
+          },
+          {
+            equipmentId: 'primary-las-22-shear',
+            medals: 35,
+          },
+          {
+            rewardId: 'super-credits',
+            medals: 7,
+            amount: 100,
+          },
+          {
+            rewardId: 'cape-vector-of-victory',
+            medals: 8,
+          },
+          {
+            rewardId: 'card-vector-of-victory',
+            medals: 2,
+          },
+        ],
+      },
+      {
+        number: 2,
+        items: [
+          {
+            rewardId: 'helmet-kdm-73-dragoon',
+            medals: 45,
+          },
+          {
+            equipmentId: 'throwable-be-3-hive',
+            medals: 45,
+          },
+          {
+            rewardId: 'title-helldriver',
+            medals: 20,
+          },
+          {
+            rewardId: 'cape-podium-of-prosperity',
+            medals: 25,
+          },
+          {
+            rewardId: 'suit-kdm-73-dragoon',
+            medals: 55,
+          },
+          {
+            equipmentId: 'booster-frv-support-supply',
+            medals: 55,
+          },
+          {
+            rewardId: 'super-credits',
+            medals: 12,
+            amount: 100,
+          },
+          {
+            rewardId: 'card-podium-of-prosperity',
+            medals: 7,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'warbond-desert-legionnaires',
+    slug: 'desert-legionnaires',
+    type: 'legendary',
+    price: 1500,
+    source: 'https://helldivers.wiki.gg/wiki/Desert_Legionnaires_Legendary_Warbond',
+    pages: [
+      {
+        number: 1,
+        items: [
+          {
+            rewardId: 'helmet-ps-26-death-commando-hood',
+            medals: 15,
+          },
+          {
+            rewardId: 'helmet-ps-26-death-commando-no-hood',
+            medals: 15,
+          },
+          {
+            rewardId: 'suit-ps-26-death-commando',
+            medals: 45,
+          },
+          {
+            rewardId: 'cape-herald-of-death',
+            medals: 8,
+          },
+          {
+            rewardId: 'card-herald-of-death',
+            medals: 2,
+          },
+          {
+            rewardId: 'pattern-spice-gray-hellpod',
+            medals: 20,
+          },
+          {
+            equipmentId: 'secondary-cqc-63-crysknife',
+            medals: 35,
+          },
+          {
+            rewardId: 'emote-long-live-the-fighters',
+            medals: 20,
+          },
+        ],
+      },
+      {
+        number: 2,
+        items: [
+          {
+            equipmentId: 'primary-ce-96-lasgun',
+            medals: 50,
+          },
+          {
+            rewardId: 'helmet-ps-01-interplanetary-soldier',
+            medals: 45,
+          },
+          {
+            rewardId: 'suit-ps-01-interplanetary-soldier',
+            medals: 55,
+          },
+          {
+            rewardId: 'pattern-spice-gray-shuttle',
+            medals: 50,
+          },
+          {
+            rewardId: 'cape-conquerors-mantle',
+            medals: 25,
+          },
+          {
+            rewardId: 'card-conquerors-mantle',
+            medals: 7,
+          },
+        ],
+      },
+      {
+        number: 3,
+        items: [
+          {
+            equipmentId: 'stratagem-bom-30-stone-burner',
+            medals: 110,
+          },
+          {
+            equipmentId: 'stratagem-di-2-shield-piercer',
+            medals: 110,
+          },
+          {
+            rewardId: 'pattern-spice-gray-exosuit',
+            medals: 55,
+          },
+          {
+            rewardId: 'pattern-spice-gray-vehicle',
+            medals: 55,
+          },
+          {
+            rewardId: 'title-the-chosen-one',
+            medals: 20,
+          },
+        ],
+      },
+    ],
+  },
 ];

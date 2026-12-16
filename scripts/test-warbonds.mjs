@@ -59,7 +59,11 @@ for (const warbond of warbonds) {
   const cover = equipmentForId(warbond.id);
   assert.equal(warbond.label, cover.label);
   assert.equal(warbond.src, cover.src);
-  assert.equal(warbond.pages.length, warbond.type === 'standard' ? 10 : 3, warbond.label);
+  assert.equal(
+    warbond.pages.length,
+    warbond.type === 'standard' ? 10 : warbond.type === 'essential' ? 2 : 3,
+    warbond.label,
+  );
   assert.equal(
     warbond.totalMedals,
     source.warbonds.find((item) => item.id === warbond.id).expectedMedals,
@@ -67,11 +71,23 @@ for (const warbond of warbonds) {
   );
   assert.equal(
     warbond.price,
-    warbond.type === 'standard' ? 0 : warbond.type === 'legendary' ? 1500 : 1000,
+    warbond.type === 'standard'
+      ? 0
+      : warbond.type === 'essential'
+        ? 700
+        : warbond.type === 'legendary'
+          ? 1500
+          : 1000,
   );
   assert.equal(
     warbond.credits,
-    warbond.type === 'standard' ? 750 : warbond.type === 'legendary' ? 0 : 300,
+    warbond.type === 'standard'
+      ? 750
+      : warbond.type === 'essential'
+        ? 200
+        : warbond.type === 'legendary'
+          ? 0
+          : 300,
   );
   assert.deepEqual(
     warbond.pages.map((page) => page.number),
@@ -95,7 +111,7 @@ for (const warbond of warbonds) {
         assert.ok(item.details.summary || item.details.stats.length || item.details.traits.length);
         assert.match(
           item.details.source,
-          /^https:\/\/(www\.namu\.moe|blog\.ko\.playstation\.com)\//,
+          /^https:\/\/(www\.namu\.moe|blog\.ko\.playstation\.com|blog\.playstation\.com|helldivers\.wiki\.gg)\//,
         );
         assert.match(item.details.checkedAt, /^\d{4}-\d{2}-\d{2}$/);
         assert.equal(
@@ -138,6 +154,17 @@ assert.ok(
     .searchText.includes('시클'),
 );
 assert.ok(warbondListEntries().every((item) => !('pages' in item)));
+const helldrivers = warbondForSlug('helldrivers');
+assert.equal(helldrivers?.type, 'essential');
+assert.equal(helldrivers.typeLabel, '핵심 채권');
+assert.equal(helldrivers.pages.length, 2);
+assert.equal(helldrivers.price, 700);
+assert.equal(helldrivers.credits, 200);
+const desertLegionnaires = warbondForSlug('desert-legionnaires');
+assert.equal(desertLegionnaires?.type, 'legendary');
+assert.equal(desertLegionnaires.pages.length, 3);
+assert.equal(desertLegionnaires.price, 1500);
+assert.equal(desertLegionnaires.credits, 0);
 assert.ok(combatRewards.size > 0);
 assert.ok(warbondListEntries().some((item) => item.searchText.includes('구급 키트')));
 assert.deepEqual(equipmentForId('primary-las-5-scythe').details.stats[0], ['초당 대미지', '350']);

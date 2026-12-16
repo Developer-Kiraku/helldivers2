@@ -5,7 +5,8 @@
     "Reward membership and costs checked against Wiki.gg warbond page tables and acquisition-grid illustrations.",
     "Corrected table typos using the source acquisition grids: CPG-48 helmet 30, Crest of the Unsullied card 7, TG-8 helmet 30, SS-33 helmet 30 / armor 45.",
     "Scope of Authority table calls Boundary Banner \"Boundary Banker\" and links missing images; use the actual Boundary Banner images in its acquisition grid.",
-    "Korean labels checked against Namu and official Korean PlayStation articles; unverified translations retain the verified English item name."
+    "Korean labels checked against Namu and official Korean PlayStation articles; unverified translations retain the verified English item name.",
+    "2026-12-16: added Helldrivers Essential and Desert Legionnaires Legendary. PS-26 hood/no-hood helmets are distinct 15-medal rewards. BOM-30 corrected from warbond table typo100 to acquisition-grid/item-page110; CE-96 uses released page2/50 placement. Official Korean PS-26 labels differ between announcement and item landing page; use item-specific 죽음의 특전대."
   ],
   "koreanSources": [
     "https://www.namu.moe/w/HELLDIVERS%202/스토어",
@@ -17,7 +18,10 @@
     "https://blog.ko.playstation.com/?p=31024",
     "https://blog.ko.playstation.com/2026/04/24/20260423-helldivers2/",
     "https://blog.ko.playstation.com/?p=32145",
-    "https://blog.ko.playstation.com/?p=32332"
+    "https://blog.ko.playstation.com/?p=32332",
+    "https://blog.ko.playstation.com/2026/12/02/20261202-helldivers2/",
+    "https://blog.ko.playstation.com/2026/12/14/20261214-helldivers2/",
+    "https://www.playstation.com/ko-kr/games/helldivers-2/latest-news-and-updates/"
   ],
   "warbonds": [
     {
@@ -149,6 +153,24 @@
       "id": "warbond-castellans-creed",
       "source": "https://helldivers.wiki.gg/wiki/Castellan%27s_Creed_Legendary_Warbond",
       "expectedMedals": 657
+    },
+    {
+      "id": "warbond-helldrivers",
+      "source": "https://helldivers.wiki.gg/wiki/Helldrivers_Essential_Warbond",
+      "expectedMedals": 481,
+      "checkedAt": "2026-12-16",
+      "releaseDate": "2026-12-08",
+      "expectedPages": 2,
+      "expectedCredits": 200
+    },
+    {
+      "id": "warbond-desert-legionnaires",
+      "source": "https://helldivers.wiki.gg/wiki/Desert_Legionnaires_Legendary_Warbond",
+      "expectedMedals": 742,
+      "checkedAt": "2026-12-16",
+      "releaseDate": "2026-12-15",
+      "expectedPages": 3,
+      "expectedCredits": 0
     }
   ],
   "images": [
@@ -2461,6 +2483,174 @@
       "name": "Castellans Green Vehicle",
       "image": "https://helldivers.wiki.gg/images/Castellans_Green_Vehicle_Pattern_Icon.png?4b89dd",
       "src": "/warbonds/pattern-castellans-green-vehicle.webp"
+    },
+    {
+      "id": "suit-kdm-763-pacesetter",
+      "name": "KDM-763 Pacesetter",
+      "image": "https://helldivers.wiki.gg/images/KDM-763_Pacesetter_Armor_Render.png",
+      "src": "/warbonds/suit-kdm-763-pacesetter.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "helmet-kdm-763-pacesetter",
+      "name": "KDM-763 Pacesetter",
+      "image": "https://helldivers.wiki.gg/images/KDM-763_Pacesetter_Helmet_Render.png",
+      "src": "/warbonds/helmet-kdm-763-pacesetter.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "cape-vector-of-victory",
+      "name": "Vector of Victory",
+      "image": "https://helldivers.wiki.gg/images/Vector_of_Victory_Cape_Render.png",
+      "src": "/warbonds/cape-vector-of-victory.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "card-vector-of-victory",
+      "name": "Vector of Victory",
+      "image": "https://helldivers.wiki.gg/images/Vector_of_Victory_Player_Card_Icon.png",
+      "src": "/warbonds/card-vector-of-victory.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "helmet-kdm-73-dragoon",
+      "name": "KDM-73 Dragoon",
+      "image": "https://helldivers.wiki.gg/images/KDM-73_Dragoon_Helmet_Render.png",
+      "src": "/warbonds/helmet-kdm-73-dragoon.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "title-helldriver",
+      "name": "Helldriver",
+      "image": "https://helldivers.wiki.gg/images/Helldriver_Title_Icon.png",
+      "src": "/warbonds/title-helldriver.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "cape-podium-of-prosperity",
+      "name": "Podium of Prosperity",
+      "image": "https://helldivers.wiki.gg/images/Podium_of_Prosperity_Cape_Render.png",
+      "src": "/warbonds/cape-podium-of-prosperity.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "suit-kdm-73-dragoon",
+      "name": "KDM-73 Dragoon",
+      "image": "https://helldivers.wiki.gg/images/KDM-73_Dragoon_Armor_Render.png",
+      "src": "/warbonds/suit-kdm-73-dragoon.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "card-podium-of-prosperity",
+      "name": "Podium of Prosperity",
+      "image": "https://helldivers.wiki.gg/images/Podium_of_Prosperity_Player_Card_Icon.png",
+      "src": "/warbonds/card-podium-of-prosperity.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "helmet-ps-26-death-commando-hood",
+      "name": "PS-26 Death Commando (Hood)",
+      "image": "https://helldivers.wiki.gg/images/PS-26_Death_Commando_Hood_Helmet_Render.png",
+      "src": "/warbonds/helmet-ps-26-death-commando-hood.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "helmet-ps-26-death-commando-no-hood",
+      "name": "PS-26 Death Commando (No Hood)",
+      "image": "https://helldivers.wiki.gg/images/PS-26_Death_Commando_No_Hood_Helmet_Render.png",
+      "src": "/warbonds/helmet-ps-26-death-commando-no-hood.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "suit-ps-26-death-commando",
+      "name": "PS-26 Death Commando",
+      "image": "https://seaf-armory.silverscribe.dev/icons/armor/ps-26-death-commando.png",
+      "src": "/warbonds/suit-ps-26-death-commando.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "cape-herald-of-death",
+      "name": "Herald of Death",
+      "image": "https://helldivers.wiki.gg/images/Herald_of_Death_Cape_Icon.png",
+      "src": "/warbonds/cape-herald-of-death.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "card-herald-of-death",
+      "name": "Herald of Death",
+      "image": "https://helldivers.wiki.gg/images/Herald_of_Death_Player_Card_Icon.png",
+      "src": "/warbonds/card-herald-of-death.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "pattern-spice-gray-hellpod",
+      "name": "Spice Gray Hellpod",
+      "image": "https://helldivers.wiki.gg/images/Spice_Gray_Hellpod_Pattern_Icon.png",
+      "src": "/warbonds/pattern-spice-gray-hellpod.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "emote-long-live-the-fighters",
+      "name": "Long Live the Fighters",
+      "image": "https://helldivers.wiki.gg/images/Long_Live_the_Fighters_Emote_Icon.png",
+      "src": "/warbonds/emote-long-live-the-fighters.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "helmet-ps-01-interplanetary-soldier",
+      "name": "PS-01 Interplanetary Soldier",
+      "image": "https://helldivers.wiki.gg/images/PS-01_Interplanetary_Soldier_Helmet_Render.png",
+      "src": "/warbonds/helmet-ps-01-interplanetary-soldier.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "suit-ps-01-interplanetary-soldier",
+      "name": "PS-01 Interplanetary Soldier",
+      "image": "https://seaf-armory.silverscribe.dev/icons/armor/ps-01-interplanetary-soldier.png",
+      "src": "/warbonds/suit-ps-01-interplanetary-soldier.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "pattern-spice-gray-shuttle",
+      "name": "Spice Gray Shuttle",
+      "image": "https://helldivers.wiki.gg/images/Spice_Gray_Shuttle_Pattern_Icon.png",
+      "src": "/warbonds/pattern-spice-gray-shuttle.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "cape-conquerors-mantle",
+      "name": "Conqueror's Mantle",
+      "image": "https://helldivers.wiki.gg/images/Conqueror%27s_Mantle_Cape_Icon.png",
+      "src": "/warbonds/cape-conquerors-mantle.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "card-conquerors-mantle",
+      "name": "Conqueror's Mantle",
+      "image": "https://helldivers.wiki.gg/images/Conqueror%27s_Mantle_Player_Card_Icon.png",
+      "src": "/warbonds/card-conquerors-mantle.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "pattern-spice-gray-exosuit",
+      "name": "Spice Gray Exosuit",
+      "image": "https://helldivers.wiki.gg/images/Spice_Gray_Exosuit_Pattern_Icon.png",
+      "src": "/warbonds/pattern-spice-gray-exosuit.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "pattern-spice-gray-vehicle",
+      "name": "Spice Gray Vehicle",
+      "image": "https://helldivers.wiki.gg/images/Spice_Gray_FRV_Pattern_Icon.png",
+      "src": "/warbonds/pattern-spice-gray-vehicle.webp",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "title-the-chosen-one",
+      "name": "The Chosen One",
+      "image": "https://helldivers.wiki.gg/images/Chosen_One_Title_Icon.png",
+      "src": "/warbonds/title-the-chosen-one.webp",
+      "checkedAt": "2026-12-16"
     }
   ],
   "englishNameFallback": [
@@ -2473,6 +2663,11 @@
     "Churned Earth Vehicle",
     "Bunker Buster",
     "Display of Brawn",
-    "Churned Earth Exosuit"
-  ]
+    "Churned Earth Exosuit",
+    "Helldriver",
+    "Herald of Death",
+    "Conqueror's Mantle",
+    "The Chosen One"
+  ],
+  "latestUpdate": "2026-12-16"
 }

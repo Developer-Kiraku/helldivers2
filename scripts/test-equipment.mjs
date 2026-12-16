@@ -86,11 +86,11 @@ assert.ok(equipmentMatchesSearch(equipmentForId('armor-stationary-shroud'), '정
 const selectableStratagems = equipment.filter(
   (item) => item.group === 'stratagem' && item.selectable !== false,
 );
-assert.equal(selectableStratagems.length, 95);
+assert.equal(selectableStratagems.length, 97);
 const sortedStratagems = selectableEquipment('stratagem');
 const kinds = stratagemKinds.map(([id]) => id);
 assert.deepEqual([...new Set(sortedStratagems.map((item) => item.kind))], kinds);
-assert.equal(new Set(sortedStratagems.map((item) => item.id)).size, 95);
+assert.equal(new Set(sortedStratagems.map((item) => item.id)).size, 97);
 for (const id of ['stratagem-amw-20-apex', 'stratagem-las-44-nova']) {
   assert.equal(equipmentForId(id).kind, 'support');
 }
@@ -120,7 +120,15 @@ for (const item of equipment) {
 }
 const item = equipment[0];
 const warbonds = selectableEquipment('warbond');
-assert.equal(warbonds.length, 26);
+assert.equal(warbonds.length, 28);
+for (const [id, queries] of [
+  ['warbond-helldrivers', ['Helldrivers']],
+  ['warbond-desert-legionnaires', ['Desert Legionnaires', 'Dune', '듄']],
+]) {
+  const cover = equipmentForId(id);
+  assert.ok(warbonds.includes(cover), `${id} must be selectable in shared icon pickers`);
+  for (const query of queries) assert.ok(equipmentMatchesSearch(cover, query), `${id}: ${query}`);
+}
 for (const warbond of warbonds) {
   assert.ok(warbond.id.startsWith('warbond-'));
   assert.equal(equipmentParts(warbond.token)[0].equipment, warbond);

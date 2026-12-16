@@ -4,6 +4,7 @@ import { equipmentForId, equipmentGroupLabels } from './equipment.mjs';
 
 export const warbondTypes = {
   standard: '기본 채권',
+  essential: '핵심 채권',
   premium: '프리미엄 채권',
   legendary: '전설 채권',
 };

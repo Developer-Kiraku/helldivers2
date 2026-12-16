@@ -3346,8 +3346,8 @@ export default {
     summary: '화염 피해 50% 저항. 사지 부상 회피 확률 50%, 충격·충돌 피해 30% 감소.',
     stats: [],
     traits: [],
-    source: 'https://helldivers.wiki.gg/wiki/Armor_Passives',
-    checkedAt: '2026-11-01',
+    source: 'https://blog.ko.playstation.com/2026/12/02/20261202-helldivers2/',
+    checkedAt: '2026-12-16',
   },
   'armor-stationary-shroud': {
     summary:
@@ -3388,5 +3388,194 @@ export default {
     source:
       'https://www.namu.moe/w/HELLDIVERS%202/%EB%B0%A9%EC%96%B4%EA%B5%AC#%EB%B3%B4%EA%B8%89%20%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0',
     checkedAt: '2026-11-01',
+  },
+  'primary-las-22-shear': {
+    summary:
+      '연속 레이저 빔을 발사하며 완전히 과열되면 폭발성 에너지 탄을 방출하고 방열판을 교체합니다.',
+    stats: [
+      ['빔 초당 대미지', '350'],
+      ['과열 탄 직격 대미지', '700'],
+      ['과열 탄 폭발 대미지', '300'],
+      ['기본 방열판 사격 시간', '4초'],
+      ['재장전 시간', '3초'],
+    ],
+    traits: ['레이저 무기', '경장갑 관통', '과열 시 폭발성 에너지 탄'],
+    note: '기본 방열판 기준입니다. 방열판 부착물에 따라 관통력과 내구도 피해가 달라집니다.',
+    source: 'https://helldivers.wiki.gg/wiki/LAS-22_Shear',
+    checkedAt: '2026-12-16',
+    combat: {
+      profiles: [
+        {
+          label: '기본 빔',
+          penetration: '2',
+          demolition: null,
+        },
+        {
+          label: '과열 탄 직격',
+          penetration: '5',
+          demolition: null,
+        },
+        {
+          label: '과열 탄 폭발',
+          penetration: '3',
+          demolition: null,
+        },
+      ],
+      checkedAt: '2026-12-16',
+    },
+  },
+  'throwable-be-3-hive': {
+    summary:
+      '투척하면 유도 마이크로 미사일 6발을 방출해 주변 적을 공격합니다. 유도탄의 직격과 폭발 피해는 각각 적용됩니다.',
+    stats: [
+      ['소지량', '4개'],
+      ['유도 미사일', '6발'],
+      ['적 탐색 반경', '40 m'],
+      ['미사일 직격 대미지', '150'],
+      ['미사일 폭발 대미지', '400'],
+    ],
+    traits: ['유도 미사일', '폭발성'],
+    source: 'https://helldivers.wiki.gg/wiki/BE-3_Hive',
+    checkedAt: '2026-12-16',
+    combat: {
+      profiles: [
+        {
+          label: '초기 폭발',
+          penetration: '0',
+          demolition: null,
+        },
+        {
+          label: '미사일 직격',
+          penetration: '4',
+          demolition: '30',
+        },
+        {
+          label: '미사일 폭발',
+          penetration: '3',
+          demolition: '30',
+        },
+      ],
+      checkedAt: '2026-12-16',
+    },
+  },
+  'booster-frv-support-gunner': {
+    summary: 'M-102 포격 FRV 호출 스트라타젬을 분대원 전원이 공유해 사용할 수 있게 합니다.',
+    stats: [
+      ['재사용 대기시간', '1,200초'],
+      ['사용 횟수', '무제한'],
+    ],
+    traits: ['분대 공유 호출', '탑승 장비 지원'],
+    source: 'https://helldivers.wiki.gg/wiki/FRV_Support%3A_Gunner',
+    checkedAt: '2026-12-16',
+  },
+  'booster-frv-support-incinerator': {
+    summary: 'M-104 소각형 FRV 호출 스트라타젬을 분대원 전원이 공유해 사용할 수 있게 합니다.',
+    stats: [
+      ['재사용 대기시간', '1,200초'],
+      ['사용 횟수', '무제한'],
+    ],
+    traits: ['분대 공유 호출', '탑승 장비 지원'],
+    source: 'https://helldivers.wiki.gg/wiki/FRV_Support%3A_Incinerator',
+    checkedAt: '2026-12-16',
+  },
+  'booster-frv-support-supply': {
+    summary: 'M-103 보급 FRV 호출 스트라타젬을 분대원 전원이 공유해 사용할 수 있게 합니다.',
+    stats: [
+      ['재사용 대기시간', '1,200초'],
+      ['사용 횟수', '무제한'],
+    ],
+    traits: ['분대 공유 호출', '탑승 장비 지원'],
+    source: 'https://helldivers.wiki.gg/wiki/FRV_Support%3A_Supply',
+    checkedAt: '2026-12-16',
+  },
+  'primary-ce-96-lasgun': {
+    source: 'https://helldivers.wiki.gg/wiki/CE-96_Lasgun',
+    checkedAt: '2026-12-16',
+    summary:
+      '열을 관리하며 에너지 빔을 발사하는 주무기입니다. 활성화된 개인 보호막 패시브에 빔이 명중하면 큰 폭발이 발생하므로 아군을 조준하지 않도록 주의해야 합니다.',
+    stats: [
+      ['대미지', '40'],
+      ['내구도 대미지', '10'],
+      ['연사율', '800 RPM'],
+      ['반동', '2'],
+      ['과열까지 사격 시간', '4초'],
+    ],
+    traits: ['중장갑 관통', '에너지 무기', '개인 보호막과 폭발 반응'],
+    combat: {
+      profiles: [
+        {
+          label: '빔',
+          penetration: '4',
+          demolition: null,
+        },
+      ],
+      checkedAt: '2026-12-16',
+    },
+  },
+  'secondary-cqc-63-crysknife': {
+    source: 'https://helldivers.wiki.gg/wiki/CQC-63_Crysknife',
+    checkedAt: '2026-12-16',
+    summary:
+      '한 손으로 사용하는 근접 보조무기입니다. 빠르게 베거나 조준 상태에서 찌를 수 있으며 강공격은 가스·혼란 효과를 적용합니다.',
+    stats: [
+      ['대미지', '188'],
+      ['내구도 대미지', '98'],
+      ['스태미나 소모', '3%'],
+    ],
+    traits: ['근접 무기', '일반 장갑 관통', '강공격 가스 효과'],
+    combat: {
+      profiles: [
+        {
+          label: '기본 공격',
+          penetration: '3',
+          demolition: null,
+        },
+      ],
+      checkedAt: '2026-12-16',
+    },
+  },
+  'stratagem-bom-30-stone-burner': {
+    source: 'https://helldivers.wiki.gg/wiki/BOM-30_Stone_Burner',
+    checkedAt: '2026-12-16',
+    summary:
+      '양손으로 운반하는 원격 기폭 핵 장치입니다. 내려놓고 작동시킨 뒤 전투 벨트의 기폭 장치로 안전한 거리에서 폭발시킵니다. 폭발 후 방사선도 위험합니다.',
+    stats: [
+      ['대미지', '10,000'],
+      ['폭발 반경', '40 m'],
+      ['충격파 반경', '75 m'],
+      ['재사용 대기시간', '300초'],
+      ['투입 시간', '9.75초'],
+    ],
+    traits: ['양손 운반', '원격 기폭', '방사선 위험'],
+    combat: {
+      profiles: [
+        {
+          label: '폭발',
+          penetration: '중심 대전차 VI · 외곽 대전차 V',
+          demolition: null,
+        },
+      ],
+      checkedAt: '2026-12-16',
+    },
+  },
+  'stratagem-di-2-shield-piercer': {
+    source: 'https://helldivers.wiki.gg/wiki/Stratagem_Previews',
+    checkedAt: '2026-12-16',
+    summary:
+      '유도 또는 비유도 모드로 미사일을 발사하는 지원 무기입니다. 강력한 보호막을 교란하고 피해를 줄 수 있습니다.',
+    stats: [
+      ['재사용 대기시간', '480초'],
+      ['투입 시간', '7.75초'],
+      ['사용 횟수', '무제한'],
+    ],
+    traits: ['지원 무기', '유도·비유도 전환', '보호막 교란'],
+  },
+  'armor-personal-shield': {
+    source: 'https://helldivers.wiki.gg/wiki/Personal_Shield',
+    checkedAt: '2026-12-16',
+    summary:
+      '피해를 흡수하는 개인 보호막을 제공합니다. 소진되면 재생되지 않습니다. 활성 보호막에 CE-96 라스건의 빔이 맞으면 큰 폭발이 발생합니다.',
+    stats: [['보호막 내구도', '350']],
+    traits: ['개인 보호막', '소진 후 재생 없음'],
   },
 };

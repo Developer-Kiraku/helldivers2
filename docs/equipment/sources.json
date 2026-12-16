@@ -3069,9 +3069,7 @@
       "descriptionCrossCheckedAgainst": "https://www.namu.moe/w/HELLDIVERS%202/%EB%B0%A9%EC%96%B4%EA%B5%AC",
       "descriptionWordingCheckedAt": "2026-11-01",
       "descriptionWordingStatus": "korean-game-description-unavailable",
-      "previousKoreanLabels": [
-        "충격 방지 패드 · 위험물"
-      ],
+      "previousKoreanLabels": ["충격 방지 패드 · 위험물"],
       "koreanNameVerification": "namu-variant-names-official-comma-format",
       "koreanNameFormatSource": "https://blog.ko.playstation.com/?p=31024"
     },
@@ -3404,7 +3402,7 @@
       "label": "운동 에너지 변위 완화",
       "name": "Kinetic Displacement Mitigation",
       "image": "https://secejvpgd09sdpuq.public.blob.vercel-storage.com/Kinetic_Displacement_Mitigation_Armor_Passive_Icon.svg",
-      "source": "https://divershub.app/database/armor/kdm-500-outrider",
+      "source": "https://blog.ko.playstation.com/2026/12/02/20261202-helldivers2/",
       "src": "/equipment/armor-kinetic-displacement-mitigation.webp",
       "checkedAgainst": "https://helldivers.wiki.gg/wiki/Kinetic_Displacement_Mitigation",
       "checkedImage": "https://helldivers.wiki.gg/images/Kinetic_Displacement_Mitigation_Armor_Passive_Icon.svg?3f42ed",
@@ -3413,12 +3411,11 @@
       "descriptionCrossCheckedAgainst": "https://www.namu.moe/w/HELLDIVERS%202/%EB%B0%A9%EC%96%B4%EA%B5%AC",
       "descriptionWordingCheckedAt": "2026-11-01",
       "descriptionWordingStatus": "korean-game-description-unavailable",
-      "previousKoreanLabels": [
-        "운동량 전이 완화"
-      ],
+      "previousKoreanLabels": ["운동량 전이 완화"],
       "koreanNameCheckedAt": "2026-11-01",
-      "koreanNameSource": "https://www.namu.moe/w/HELLDIVERS%202/%EB%B0%A9%EC%96%B4%EA%B5%AC#%EB%91%94%EA%B8%B0%20%EC%B6%A9%EA%B2%A9%20%EC%99%84%ED%99%94",
-      "koreanNameVerification": "namu-body-reference-game-screen-unverified"
+      "koreanNameSource": "https://blog.ko.playstation.com/2026/12/02/20261202-helldivers2/",
+      "koreanNameVerification": "namu-body-reference-game-screen-unverified",
+      "checkedAt": "2026-12-16"
     },
     {
       "id": "booster-hellpod-space-optimization",
@@ -3826,9 +3823,7 @@
       "descriptionCrossCheckedAgainst": "https://www.namu.moe/w/HELLDIVERS%202/%EB%B0%A9%EC%96%B4%EA%B5%AC",
       "descriptionWordingCheckedAt": "2026-11-01",
       "descriptionWordingStatus": "korean-game-description-unavailable",
-      "previousKoreanLabels": [
-        "충격 방지 패드 · 척탄병"
-      ],
+      "previousKoreanLabels": ["충격 방지 패드 · 척탄병"],
       "koreanNameVerification": "namu-variant-names-official-comma-format",
       "koreanNameFormatSource": "https://blog.ko.playstation.com/?p=31024"
     },
@@ -3849,9 +3844,7 @@
       "descriptionCrossCheckedAgainst": "https://www.namu.moe/w/HELLDIVERS%202/%EB%B0%A9%EC%96%B4%EA%B5%AC",
       "descriptionWordingCheckedAt": "2026-11-01",
       "descriptionWordingStatus": "korean-game-description-unavailable",
-      "previousKoreanLabels": [
-        "충격 방지 패드 · 강화"
-      ],
+      "previousKoreanLabels": ["충격 방지 패드 · 강화"],
       "koreanNameVerification": "namu-variant-names-official-comma-format",
       "koreanNameFormatSource": "https://blog.ko.playstation.com/?p=31024"
     },
@@ -4105,9 +4098,7 @@
       "source": "https://helldivers.wiki.gg/wiki/Borderline_Justice_Premium_Warbond",
       "koreanNameSource": "https://www.namu.moe/w/HELLDIVERS%202/전쟁%20채권",
       "checkedAt": "2026-10-30",
-      "searchAliases": [
-        "변방의 정의"
-      ]
+      "searchAliases": ["변방의 정의"]
     },
     {
       "id": "warbond-masters-of-ceremony",
@@ -4229,9 +4220,7 @@
       "source": "https://helldivers.wiki.gg/wiki/Scope_of_Authority_Premium_Warbond",
       "koreanNameSource": "https://www.namu.moe/w/HELLDIVERS%202/전쟁%20채권",
       "checkedAt": "2026-10-30",
-      "searchAliases": [
-        "권한의 범위"
-      ]
+      "searchAliases": ["권한의 범위"]
     },
     {
       "id": "warbond-obedient-democracy-support-troopers",
@@ -4243,11 +4232,7 @@
       "source": "https://helldivers.wiki.gg/wiki/Obedient_Democracy_Support_Troopers_Legendary_Warbond",
       "koreanNameSource": "https://www.namu.moe/w/HELLDIVERS%202/전쟁%20채권",
       "checkedAt": "2026-10-30",
-      "searchAliases": [
-        "Halo",
-        "ODST",
-        "헤일로"
-      ]
+      "searchAliases": ["Halo", "ODST", "헤일로"]
     },
     {
       "id": "warbond-righteous-revenants",
@@ -4259,10 +4244,7 @@
       "source": "https://helldivers.wiki.gg/wiki/Righteous_Revenants_Legendary_Warbond",
       "koreanNameSource": "https://www.namu.moe/w/HELLDIVERS%202/전쟁%20채권",
       "checkedAt": "2026-10-30",
-      "searchAliases": [
-        "Killzone",
-        "킬존"
-      ]
+      "searchAliases": ["Killzone", "킬존"]
     },
     {
       "id": "warbond-castellans-creed",
@@ -4274,11 +4256,141 @@
       "source": "https://helldivers.wiki.gg/wiki/Castellan%27s_Creed_Legendary_Warbond",
       "koreanNameSource": "https://www.namu.moe/w/HELLDIVERS%202/전쟁%20채권",
       "checkedAt": "2026-10-30",
-      "searchAliases": [
-        "Warhammer 40000",
-        "워해머"
-      ]
+      "searchAliases": ["Warhammer 40000", "워해머"]
+    },
+    {
+      "id": "primary-las-22-shear",
+      "group": "primary",
+      "label": "LAS-22 전단기",
+      "name": "LAS-22 Shear",
+      "src": "/equipment/primary-las-22-shear.webp",
+      "image": "https://seaf-armory.silverscribe.dev/icons/weapons/las-22-shear.png",
+      "source": "https://helldivers.wiki.gg/wiki/LAS-22_Shear",
+      "koreanNameSource": "https://blog.ko.playstation.com/2026/12/02/20261202-helldivers2/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "throwable-be-3-hive",
+      "group": "throwable",
+      "label": "BE-3 하이브",
+      "name": "BE-3 Hive",
+      "src": "/equipment/throwable-be-3-hive.webp",
+      "image": "https://seaf-armory.silverscribe.dev/icons/weapons/be-3-hive.png",
+      "source": "https://helldivers.wiki.gg/wiki/BE-3_Hive",
+      "koreanNameSource": "https://blog.ko.playstation.com/2026/12/02/20261202-helldivers2/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "booster-frv-support-gunner",
+      "group": "booster",
+      "label": "고속 정찰 차량 지원: M102 포격",
+      "name": "FRV Support: Gunner",
+      "src": "/equipment/booster-frv-support-gunner.webp",
+      "image": "https://seaf-armory.silverscribe.dev/icons/boosters/frv-support-gunner.svg",
+      "source": "https://helldivers.wiki.gg/wiki/FRV_Support%3A_Gunner",
+      "koreanNameSource": "https://blog.ko.playstation.com/2026/12/02/20261202-helldivers2/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "booster-frv-support-incinerator",
+      "group": "booster",
+      "label": "고속 정찰 차량 지원: 소각형",
+      "name": "FRV Support: Incinerator",
+      "src": "/equipment/booster-frv-support-incinerator.webp",
+      "image": "https://seaf-armory.silverscribe.dev/icons/boosters/frv-support-incinerator.svg",
+      "source": "https://helldivers.wiki.gg/wiki/FRV_Support%3A_Incinerator",
+      "koreanNameSource": "https://blog.ko.playstation.com/2026/12/02/20261202-helldivers2/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "booster-frv-support-supply",
+      "group": "booster",
+      "label": "고속 정찰 차량 지원: 보급",
+      "name": "FRV Support: Supply",
+      "src": "/equipment/booster-frv-support-supply.webp",
+      "image": "https://seaf-armory.silverscribe.dev/icons/boosters/frv-support-supply.svg",
+      "source": "https://helldivers.wiki.gg/wiki/FRV_Support%3A_Supply",
+      "koreanNameSource": "https://blog.ko.playstation.com/2026/12/02/20261202-helldivers2/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "warbond-helldrivers",
+      "group": "warbond",
+      "label": "헬드라이버",
+      "name": "Helldrivers",
+      "src": "/equipment/warbond-helldrivers.webp",
+      "image": "https://seaf-armory.silverscribe.dev/icons/warbonds/helldrivers.png",
+      "source": "https://helldivers.wiki.gg/wiki/Helldrivers_Essential_Warbond",
+      "koreanNameSource": "https://blog.ko.playstation.com/2026/12/02/20261202-helldivers2/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "primary-ce-96-lasgun",
+      "group": "primary",
+      "label": "CE-96 라스건",
+      "name": "CE-96 Lasgun",
+      "src": "/equipment/primary-ce-96-lasgun.webp",
+      "image": "https://seaf-armory.silverscribe.dev/icons/weapons/ce-96-lasgun.png",
+      "source": "https://helldivers.wiki.gg/wiki/CE-96_Lasgun",
+      "koreanNameSource": "https://www.playstation.com/ko-kr/games/helldivers-2/latest-news-and-updates/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "secondary-cqc-63-crysknife",
+      "group": "secondary",
+      "label": "CQC-63 크리스나이프",
+      "name": "CQC-63 Crysknife",
+      "src": "/equipment/secondary-cqc-63-crysknife.webp",
+      "image": "https://seaf-armory.silverscribe.dev/icons/weapons/cqc-63-crysknife.png",
+      "source": "https://helldivers.wiki.gg/wiki/CQC-63_Crysknife",
+      "koreanNameSource": "https://www.playstation.com/ko-kr/games/helldivers-2/latest-news-and-updates/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "stratagem-bom-30-stone-burner",
+      "group": "stratagem",
+      "label": "BOM-30 암석 연소기",
+      "name": "BOM-30 Stone Burner",
+      "src": "/equipment/stratagem-bom-30-stone-burner.webp",
+      "image": "https://helldivers.wiki.gg/images/Stone_Burner_Stratagem_Icon.png",
+      "source": "https://helldivers.wiki.gg/wiki/BOM-30_Stone_Burner",
+      "koreanNameSource": "https://www.playstation.com/ko-kr/games/helldivers-2/latest-news-and-updates/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "stratagem-di-2-shield-piercer",
+      "group": "stratagem",
+      "label": "DI-2 방어막 파쇄기",
+      "name": "DI-2 Shield Piercer",
+      "src": "/equipment/stratagem-di-2-shield-piercer.webp",
+      "image": "https://helldivers.wiki.gg/images/Shield_Piercer_Stratagem_Icon.png",
+      "source": "https://helldivers.wiki.gg/wiki/Stratagem_Previews",
+      "koreanNameSource": "https://www.playstation.com/ko-kr/games/helldivers-2/latest-news-and-updates/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "armor-personal-shield",
+      "group": "armor",
+      "label": "개인 보호막",
+      "name": "Personal Shield",
+      "src": "/equipment/armor-personal-shield.webp",
+      "image": "https://seaf-armory.silverscribe.dev/icons/passives/personal-shield.svg",
+      "source": "https://helldivers.wiki.gg/wiki/Personal_Shield",
+      "koreanNameSource": "https://www.playstation.com/ko-kr/games/helldivers-2/latest-news-and-updates/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "warbond-desert-legionnaires",
+      "group": "warbond",
+      "label": "Helldivers 2 x Dune: 사막 군단병",
+      "name": "Desert Legionnaires",
+      "src": "/equipment/warbond-desert-legionnaires.webp",
+      "image": "https://seaf-armory.silverscribe.dev/icons/warbonds/desert-legionnaires.png",
+      "source": "https://helldivers.wiki.gg/wiki/Desert_Legionnaires_Legendary_Warbond",
+      "koreanNameSource": "https://www.playstation.com/ko-kr/games/helldivers-2/latest-news-and-updates/",
+      "checkedAt": "2026-12-16"
     }
   ],
-  "recheckedAt": "2026-10-28"
+  "recheckedAt": "2026-10-28",
+  "latestUpdate": "2026-12-16"
 }
